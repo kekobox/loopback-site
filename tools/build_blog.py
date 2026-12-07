@@ -7,7 +7,7 @@ Usage:  python3 tools/build_blog.py          # build everything
 Reads the page shell (styles, header, footer) from public/privacy.html so the
 blog always matches the rest of the site. Writes:
   public/blog/index.html, public/blog/<date>.html, public/blog/feed.xml,
-  public/sitemap.xml
+  public/sitemap.xml, and the Briefing teaser on public/index.html
 Standard library only.
 """
 import html, json, re, sys
@@ -77,6 +77,7 @@ def shell():
     s = (PUB / "privacy.html").read_text(encoding="utf-8")
     css = s[s.index("<style>") + 7: s.index("</style>")]
     header = s[s.index('<header class="top">'): s.index("</header>") + 9]
+    header = header.replace('<a href="/blog/">Briefing</a>', '<a href="/blog/" aria-current="page">Briefing</a>')
     tail = s[s.index("<footer>"):]
     return css, header, tail
 
@@ -172,8 +173,8 @@ NOTE = ("Summaries are written by Loopback in our own words; follow the source l
 
 def post_body(p, prev_p, next_p):
     items = []
-    for it in p["items"]:
-        items.append(f"""<section class="item">
+    for n, it in enumerate(p["items"], 1):
+        items.append(f"""<section class="item" id="item-{n}">
   <span class="tag">{e(it['category'])}</span>
   <h2>{e(it['headline'])}</h2>
   <p>{e(it['summary'])}</p>
@@ -248,6 +249,34 @@ def sitemap(posts):
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}\n</urlset>\n'
 
 
+def teaser(posts):
+    if not posts:
+        return '        <p class="intro">Our daily notes on network, firewall and security news start soon.</p>'
+    p = posts[0]
+    cards = "\n".join(
+        f'          <li><a href="/blog/{p["date"]}#item-{n}"><span class="tag">{e(it["category"])}</span>'
+        f'<strong>{e(it["headline"])}</strong></a></li>'
+        for n, it in enumerate(p["items"][:3], 1))
+    return f"""        <p class="intro">Each morning we pick the advisories, incidents and releases that matter to enterprise network and firewall teams, and add a short note on what to do about them.</p>
+        <ul class="bcards">
+{cards}
+        </ul>
+        <div class="bmeta">
+          <p class="label">Latest edition · <time datetime="{p['date']}">{e(nice_date(p['date']))}</time></p>
+          <div class="cta"><a class="btn" href="/blog/{p['date']}">Read the latest briefing</a><a class="btn" href="/blog/">All briefings</a></div>
+        </div>"""
+
+
+def update_home(posts):
+    f = PUB / "index.html"
+    s = f.read_text(encoding="utf-8")
+    a, b = "<!-- BRIEFING:START -->", "<!-- BRIEFING:END -->"
+    if a not in s or b not in s:
+        fail("index.html is missing the BRIEFING markers")
+    s = s[: s.index(a) + len(a)] + "\n" + teaser(posts) + "\n" + s[s.index(b):]
+    f.write_text(s, encoding="utf-8")
+
+
 def main():
     posts = load_posts()
     if "--check" in sys.argv:
@@ -273,6 +302,7 @@ def main():
         encoding="utf-8")
     (OUT / "feed.xml").write_text(rss(posts), encoding="utf-8")
     (PUB / "sitemap.xml").write_text(sitemap(posts), encoding="utf-8")
+    update_home(posts)
     print(f"build_blog: built {len(posts)} post(s)")
 
 

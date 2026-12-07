@@ -8,7 +8,7 @@ These are the rules for the scheduled task that writes Loopback's daily Network 
 2. Research news from roughly the last 24–48 hours. Skip anything already covered in `blog/posts/` (check the last 7 posts).
 3. Write `blog/posts/YYYY-MM-DD.json` (format below), with 5–8 items.
 4. Run `python3 tools/build_blog.py` and fix any error it reports.
-5. Commit `blog/posts/…json`, `public/blog/`, and `public/sitemap.xml`, then push and open a PR titled `Network Briefing YYYY-MM-DD` into `main`. Do not merge it, and do not push to `main`.
+5. Commit `blog/posts/…json`, `public/blog/`, `public/sitemap.xml` and `public/index.html` (the homepage teaser), then push and open a PR titled `Network Briefing YYYY-MM-DD` into `main`. Do not merge it, and do not push to `main`.
 6. If there is not enough real news for at least 5 good items, write none and open no PR, and say so.
 
 ## Scope
