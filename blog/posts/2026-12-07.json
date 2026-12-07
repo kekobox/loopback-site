@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-07",
+  "title": "Post-quantum moves up the list, an AI-driven ISP breach, and critical HPE Central fixes",
+  "summary": "US agencies tell operators to speed up post-quantum migration, Microsoft documents an AI-assisted intrusion at an ISP, IONOS confirms its public cloud was breached, and HPE ships fixes for CVSS 10 flaws in Central On-Premises.",
+  "items": [
+    {
+      "category": "Policy",
+      "headline": "NSA, CISA and ONCD say AI findings make post-quantum migration more urgent",
+      "summary": "In a joint statement on December 2, the NSA, CISA and the White House Office of the National Cyber Director said US AI companies had privately disclosed discoveries affecting some cryptography in use today. The agencies assess there is no immediate, widespread threat, but the NSA paired the statement with advice for National Security System owners and vendors to accelerate their move to post-quantum cryptography now rather than on the original timeline.",
+      "take": "Even outside government, this is the push to start a cryptographic inventory: VPN gateways, IPsec and SSL VPN profiles, management-plane TLS, PKI and the firmware that terminates them. Ask your firewall and load-balancer vendors which releases support ML-KEM hybrid key exchange, and plan those upgrades into normal maintenance windows instead of an emergency later.",
+      "source_name": "The Register",
+      "source_url": "https://www.theregister.com/security/2026/12/02/nsa-pushes-post-quantum-cryptography-but-quantum-computers-not-the-cause/5314095"
+    },
+    {
+      "category": "Threat activity",
+      "headline": "Microsoft ties a fast ISP intrusion to the CyberStrikeAI attack framework",
+      "summary": "Microsoft Threat Intelligence described a breach at an unnamed internet service provider that started through a custom PHP application on a Linux server. Attackers queried subscriber records about seven minutes after the first command Microsoft recovered and placed web shells on three peer servers within 13 minutes. Microsoft linked the infrastructure to a self-hosted CyberStrikeAI console and noted seven similar intrusions, while saying the evidence does not show the attack was fully autonomous.",
+      "take": "Minutes, not days, is now a realistic dwell time before data is touched. Segment internet-facing application servers away from subscriber and management databases, alert on unexpected internal relays and new outbound connections from Linux hosts, and make sure east-west traffic is actually logged, not just the perimeter.",
+      "source_name": "BleepingComputer",
+      "source_url": "https://bleepingcomputer.com/news/security/ai-pentest-tool-used-to-breach-isps-linux-servers-steal-customer-data"
+    },
+    {
+      "category": "Cloud",
+      "headline": "IONOS confirms unauthorized access to its Public Cloud after days of VPN gateway outages",
+      "summary": "IONOS told heise on December 2 that its security systems had detected unauthorized access to its Public Cloud. VPN gateways had been failing since November 29, followed by problems with load balancers, NAT gateways, Kubernetes management, cloud servers and VPS. Locations in Germany, France, the UK, Spain and the US are affected, and the company had not said whether customer data was taken.",
+      "take": "If you terminate site-to-site tunnels on IONOS VPN gateways, rotate the pre-shared keys and certificates once service is restored and review what traffic crossed those tunnels. For everyone else, this is a reminder to have a documented fallback path for cloud VPN connectivity, such as a second provider or an on-premises firewall tunnel that can be brought up quickly.",
+      "source_name": "heise online",
+      "source_url": "https://www.heise.de/en/news/Cyberattack-disrupts-Ionos-cloud-VPS-and-other-services-11546297.html"
+    },
+    {
+      "category": "Security advisory",
+      "headline": "HPE patches 21 flaws in Networking Central On-Premises, two rated CVSS 10",
+      "summary": "HPE released fixes for 21 vulnerabilities in HPE Networking Central On-Premises, about a dozen of them critical. The two worst are hard-coded credentials, one allowing unauthenticated SSH login as administrator. Others include API privilege escalation, command injection and authentication bypass. Version 2.5.8.13 or later fixes them; no exploitation in the wild has been reported so far.",
+      "take": "Central On-Premises manages your wireless and switching estate, so a takeover means control of the access layer. Upgrade to 2.5.8.13, and until then keep its SSH and web interfaces reachable only from a dedicated management VLAN or jump hosts, with firewall policy enforcing it.",
+      "source_name": "Network World",
+      "source_url": "https://www.networkworld.com/article/4256027/hpe-patches-multiple-critical-severity-network-security-vulnerabilities-2.html"
+    },
+    {
+      "category": "Security advisory",
+      "headline": "Cisco lists fixed releases for a critical PHP flaw in Expressway and other products",
+      "summary": "Cisco's advisory on a critical PHP vulnerability (CVE-2026-126714) affecting several of its products was updated on December 1 and marked final. There are no workarounds. For Expressway and Expressway Select, the fix is X15.5.23, scheduled for December 2026; fixed releases for other affected products are listed in the advisory.",
+      "take": "Expressway usually sits in the DMZ and faces the internet, which makes it a priority. Check which of your Cisco products the advisory names, book the upgrade window now, and tighten which sources can reach the management interface while you wait for the release.",
+      "source_name": "Cisco Security Advisory",
+      "source_url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-phpaftershell-nov-2026-kT9pL4Xe"
+    },
+    {
+      "category": "Data center",
+      "headline": "AWS swaps fat-tree fabrics for random-graph networks in new data centers",
+      "summary": "AWS presented Resilient Network Graphs, a flat, quasi-random data center fabric that replaces the classic fat-tree. A passive device called ShuffleBox builds the randomness into the fiber cabling, and a routing scheme called Spraypoint splits traffic at the source across random waypoints. AWS claims lower cost and power with fewer routers, although those figures come from simulations and research rather than AI training traffic.",
+      "take": "Most enterprises will stay on leaf-spine for a long time, but the direction is clear: more ECMP-style spraying and fewer assumptions about traffic going north-south. When you design the next fabric or ACI pod, plan capacity for east-west traffic between services and AI workloads, not just client-to-server flows.",
+      "source_name": "Network World",
+      "source_url": "https://www.networkworld.com/article/4256914/aws-reinvents-networking-for-age-of-agentic-ai.html"
+    },
+    {
+      "category": "Tools",
+      "headline": "Wireshark 5.0 shows which process sent each packet",
+      "summary": "Wireshark 5.0 shipped on December 4 alongside Stratoshark 1.0. The headline feature records which local process sent or received each packet on Windows, macOS and Linux, shown through a new Processes profile. The release also improves HTTP/3 dissection, adds a field-value Distribution view and a theming engine with colorblind-friendly themes. Editcap can strip process details before a capture is shared.",
+      "take": "On a server or engineer laptop this ends a lot of guessing about which agent is opening that unexpected connection. Remember that captures now carry process names: strip them with editcap before sending a pcap to a vendor or TAC case.",
+      "source_name": "Network World",
+      "source_url": "https://www.networkworld.com/article/4256973/wireshark-5-0-connects-packets-to-the-processes-behind-them.html"
+    }
+  ]
+}
