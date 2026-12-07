@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Loopback Network Briefing</title>
+  <link>https://loopbackengineering.com/blog/</link>
+  <atom:link href="https://loopbackengineering.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>Daily notes from Loopback on network, firewall, security and cloud news, with what each item means for the networks we run.</description>
+  <language>en-us</language>
+  <lastBuildDate>Mon, 07 Dec 2026 07:00:00 +0000</lastBuildDate>
+  <item>
+    <title>Post-quantum moves up the list, an AI-driven ISP breach, and critical HPE Central fixes</title>
+    <link>https://loopbackengineering.com/blog/2026-12-07</link>
+    <guid isPermaLink="true">https://loopbackengineering.com/blog/2026-12-07</guid>
+    <pubDate>Mon, 07 Dec 2026 07:00:00 +0000</pubDate>
+    <description>US agencies tell operators to speed up post-quantum migration, Microsoft documents an AI-assisted intrusion at an ISP, IONOS confirms its public cloud was breached, and HPE ships fixes for CVSS 10 flaws in Central On-Premises.</description>
+  </item>
+</channel>
+</rss>
