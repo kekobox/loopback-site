@@ -6,7 +6,14 @@
   <atom:link href="https://loopbackengineering.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Daily notes from Loopback on network, firewall, security and cloud news, with what each item means for the networks we run.</description>
   <language>en-us</language>
-  <lastBuildDate>Mon, 07 Dec 2026 07:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 08 Dec 2026 07:00:00 +0000</lastBuildDate>
+  <item>
+    <title>An IPv6 conntrack bypass in Linux, an exploited Azure API Management flaw, and browsers moving off P-256</title>
+    <link>https://loopbackengineering.com/blog/2026-12-08</link>
+    <guid isPermaLink="true">https://loopbackengineering.com/blog/2026-12-08</guid>
+    <pubDate>Tue, 08 Dec 2026 07:00:00 +0000</pubDate>
+    <description>A two-decade-old Netfilter bug lets crafted IPv6 packets slip past Linux firewall rules, CISA flags an exploited Azure API Management flaw, browsers set 2027 dates to stop trusting P-256 CA keys, and the US moves to cut transit provider RETN off from American networks.</description>
+  </item>
   <item>
     <title>Post-quantum moves up the list, an AI-driven ISP breach, and critical HPE Central fixes</title>
     <link>https://loopbackengineering.com/blog/2026-12-07</link>

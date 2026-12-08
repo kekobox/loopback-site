@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-08",
+  "title": "An IPv6 conntrack bypass in Linux, an exploited Azure API Management flaw, and browsers moving off P-256",
+  "summary": "A two-decade-old Netfilter bug lets crafted IPv6 packets slip past Linux firewall rules, CISA flags an exploited Azure API Management flaw, browsers set 2027 dates to stop trusting P-256 CA keys, and the US moves to cut transit provider RETN off from American networks.",
+  "items": [
+    {
+      "category": "Security advisory",
+      "headline": "Linux Netfilter bug lets crafted IPv6 packets get past conntrack-based firewall rules",
+      "summary": "CVE-2026-139281, rated 9.1 by Red Hat, sits in the IPv6 fragment reassembly code of the Linux connection tracker and dates back to kernel 2.6.15. A long chain of IPv6 extension headers pushes an offset beyond 255 bytes, the 8-bit variable holding it wraps, and conntrack ends up judging the packet by a different destination port than the one it is actually delivered to. The attack needs no authentication, and fixes are in kernels 5.10.275, 5.15.226, 6.1.193, 6.12.119, 6.18.65 and 7.3.6, with distributions shipping updates.",
+      "take": "Any Linux box that filters traffic with nftables or iptables is in scope: bastion hosts, VPN concentrators built on Linux, Kubernetes nodes and many appliances whose vendors build on the kernel. Patch through your distribution, ask appliance vendors whether their releases include the fix, and where IPv6 is genuinely unused, Red Hat's interim advice is to disable it, keeping in mind that this cuts all IPv6 connectivity on that host.",
+      "source_name": "CSO Online",
+      "source_url": "https://www.csoonline.com/article/4256844/linuxs-nearly-21-year-old-netfilter-bug-lets-ipv6-traffic-sneak-past-firewalls.html"
+    },
+    {
+      "category": "Cloud",
+      "headline": "CISA adds exploited Azure API Management flaw to KEV after attacks on Norwegian energy firms",
+      "summary": "CVE-2026-139934 (CVSS 9.8) is an authorization flaw in the Classic tiers of Azure API Management that lets an unauthenticated attacker perform administrative operations, including secrets management, with crafted requests. Microsoft fixed it quietly on November 19 and published the CVE on December 3, and CISA added it to the KEV catalog the following day. Organizations in Norway, among them Equinor and Skagerak Energi, were targeted for their secrets, and Microsoft says the fix does not invalidate credentials that were already exposed.",
+      "take": "If you run APIM Classic in front of internal APIs, treat every secret, token and named value it holds as burned: rotate them, including Key Vault secrets APIM references, and review activity on the systems those credentials reach. Public analysis points at the old direct management API, so turn off the Enable Management REST API setting on each instance unless something still depends on it.",
+      "source_name": "SecurityWeek",
+      "source_url": "https://www.securityweek.com/cisa-adds-exploited-azure-api-management-vulnerability-to-kev/"
+    },
+    {
+      "category": "Policy",
+      "headline": "Chrome, Edge and Windows set early-2027 dates to stop trusting P-256 CA keys",
+      "summary": "OpenAI and Anthropic confirmed they independently found mathematical weaknesses in widely used cryptography, without naming the algorithms. Google and Microsoft plan to change browser trust defaults by March 2027 so that certificate chains with ECDSA P-256 CA keys trigger warnings, and Microsoft intends to remove trust in P-256 root certificates from its Windows Trusted Root Program in February 2027. Google counts eight CA operators as affected, and Cloudflare has pulled its post-quantum deadline forward from 2029 to the end of 2027.",
+      "take": "This turns last week's post-quantum guidance into dated work for network teams. Inventory where your certificates chain to P-256 CAs, including the internal PKI behind SSL inspection on firewalls, load-balancer VIPs, VPN portals and device management interfaces, and plan reissuance with your CA well before February. Check which firewall and ADC releases support larger keys and hybrid post-quantum key exchange so upgrades can ride normal change windows.",
+      "source_name": "SecurityWeek",
+      "source_url": "https://www.securityweek.com/openai-anthropic-confirm-cryptographic-flaws-as-browsers-move-away-from-p-256/"
+    },
+    {
+      "category": "Networking",
+      "headline": "RETN sues after US order tells carriers and IXPs to stop routing its traffic",
+      "summary": "The US Commerce Department's Bureau of Industry and Security ordered American carriers and internet exchanges to stop carrying traffic for RETN, a UK-based network operator, and to stop providing BGP routing for it. RETN has gone to court for a preliminary injunction, arguing the order rests on a single unsupported allegation, relies on intelligence it has not been allowed to see, and ignored the mitigations it proposed. A former RIPE NCC board member warned the order creates legal and technical exposure for other operators too.",
+      "take": "If RETN provides any of your transit or backup capacity, or shows up in your BGP paths, confirm with your carrier and IXP what they will change and when, and line up alternative capacity now rather than waiting on the court. It is also a good moment to document every upstream and peering dependency so a single provider being cut off is a planned failover, not an outage.",
+      "source_name": "The Register",
+      "source_url": "https://www.theregister.com/networks/2026/12/04/network-operator-retn-sues-us-government-alleging-ban-relies-on-redacted-and-big-mistakes/5314532"
+    },
+    {
+      "category": "Security advisory",
+      "headline": "Arista bundles a large batch of security advisories for release on December 8",
+      "summary": "Arista gave advance notice that several security advisories would be published together on December 8, citing an unusually high volume of updates after changes to how it detects vulnerabilities. The batch is expected to cover DANZ Monitoring Fabric, on-premises CloudVision Portal, VeloCloud Edge and Arista Edge Threat Management, including its NG Firewall. Arista is consolidating them into bulk advisories so customers can patch in a single maintenance window, with CVEs, severities and fixed versions to follow in the advisories themselves.",
+      "take": "If you run CloudVision on-premises, VeloCloud SD-WAN edges or Arista NG Firewall, reserve a maintenance window now and read today's advisories as soon as they post. CloudVision and the SD-WAN orchestration layer touch every device they manage, so prioritize those and keep their management interfaces limited to admin networks in the meantime.",
+      "source_name": "Arista Security Advisory 0230",
+      "source_url": "https://www.arista.com/en/support/advisories-notices/security-advisory/25241-security-advisory-0230"
+    },
+    {
+      "category": "Threat activity",
+      "headline": "Microsoft warns of an exploited, unpatched Exchange flaw that runs script in OWA",
+      "summary": "Microsoft says CVE-2026-145693 (CVSS 9.3) is being exploited: a crafted email carrying JavaScript can run in the browser when the recipient opens it in Outlook Web Access under certain conditions, letting the attacker read mail or send as the victim. All on-premises Exchange Server Subscription Edition installs are affected, Exchange 2016 and 2019 are unsupported and will stay vulnerable, and Exchange Online is not affected. There is no patch yet, and Microsoft is re-enabling an existing mitigation that can be checked with the Emergency Mitigation Service or applied with the EOMT tool.",
+      "take": "OWA is usually published through a firewall or load balancer, so the network team often owns the exposure. Confirm the mitigation is active on every Exchange SE server, keep OWA behind pre-authentication or VPN where the business allows, and if you still have 2016 or 2019 servers reachable from the internet, take them off the public VIP now.",
+      "source_name": "SecurityWeek",
+      "source_url": "https://www.securityweek.com/microsoft-warns-of-exploited-exchange-zero-day/"
+    }
+  ]
+}
