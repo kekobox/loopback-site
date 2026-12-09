@@ -6,7 +6,14 @@
   <atom:link href="https://loopbackengineering.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Daily notes from Loopback on network, firewall, security and cloud news, with what each item means for the networks we run.</description>
   <language>en-us</language>
-  <lastBuildDate>Mon, 07 Dec 2026 07:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Wed, 09 Dec 2026 07:00:00 +0000</lastBuildDate>
+  <item>
+    <title>Forged eMudhra certificates still trusted by network gear, a Linux TCP port-binding hijack, and the HashiCorp release freeze</title>
+    <link>https://loopbackengineering.com/blog/2026-12-09</link>
+    <guid isPermaLink="true">https://loopbackengineering.com/blog/2026-12-09</guid>
+    <pubDate>Wed, 09 Dec 2026 07:00:00 +0000</pubDate>
+    <description>Eclypsium finds firewalls, switches and load balancers that still accept certificates from eMudhra&#x27;s broken intermediates, a nine-year-old Linux kernel bug lets local users take over TCP listeners, and HashiCorp halts releases after attackers abused its GitHub bot accounts.</description>
+  </item>
   <item>
     <title>Post-quantum moves up the list, an AI-driven ISP breach, and critical HPE Central fixes</title>
     <link>https://loopbackengineering.com/blog/2026-12-07</link>

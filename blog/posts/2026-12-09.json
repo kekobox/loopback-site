@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-09",
+  "title": "Forged eMudhra certificates still trusted by network gear, a Linux TCP port-binding hijack, and the HashiCorp release freeze",
+  "summary": "Eclypsium finds firewalls, switches and load balancers that still accept certificates from eMudhra's broken intermediates, a nine-year-old Linux kernel bug lets local users take over TCP listeners, and HashiCorp halts releases after attackers abused its GitHub bot accounts.",
+  "items": [
+    {
+      "category": "Security advisory",
+      "headline": "Network devices may still trust forged certificates from eMudhra's compromised intermediates",
+      "summary": "Eight eMudhra intermediate CAs created in 2025 had private keys so short they could be recovered from the public certificates. Browsers blocked them on October 17 and eMudhra revoked them a day later, but network devices rely on their own trust stores, which only change when vendors ship updates. In Eclypsium's lab, older or default images of Arista EOS, NetScaler, F5 BIG-IP and Juniper vJunos-Evolved accepted a forged chain; Cisco, F5, Check Point, Fortinet, Arista and HPE Networking have published guidance.",
+      "take": "Record firmware versions and test what each firewall, switch, load balancer and TLS-inspecting proxy actually trusts, then apply the vendor trust-store or firmware updates. TLS inspection boxes deserve first attention because they pass that trust on to every client behind them. Also check which certificate each device presents on its own HTTPS ports.",
+      "source_name": "Eclypsium",
+      "source_url": "https://eclypsium.com/blog/emudhra-ca-compromise-network-devices/"
+    },
+    {
+      "category": "Security advisory",
+      "headline": "Linux kernel TCP bind flaw lets a local user take over another service's port",
+      "summary": "CVE-2026-143532 (CVSS 7.8) sits in the kernel's TCP port-binding shortcut and has been present since kernel 4.11 in 2017. An unprivileged attacker allowed to bind ports can listen on the same address and port as a victim service and read or take over its traffic without breaking the real listener, provided the service listens on the IPv4 wildcard address and not on IPv6 for the same port. Fixes are in 7.4-rc4 and stable releases 6.1.194, 6.6.164, 6.12.121, 6.18.67 and 7.3.8, and a public proof of concept exists.",
+      "take": "The exposure is highest on multi-tenant Linux hosts, jump servers and anything running untrusted code, so prioritize kernel updates there. Ask your appliance vendors whether their Linux-based images are affected, and where practical bind services to specific addresses instead of 0.0.0.0.",
+      "source_name": "The Register",
+      "source_url": "https://www.theregister.com/security/2026/12/08/nine-year-old-linux-kernel-bug-could-let-attackers-snoop-hijack-network-traffic/5315371"
+    },
+    {
+      "category": "Cloud",
+      "headline": "HashiCorp freezes releases after attackers abuse its GitHub bot accounts",
+      "summary": "HashiCorp said attackers used two of its GitHub bot accounts to plant credential-stealing code in 12 repositories, including the AWS, Google Cloud and Azure Terraform providers, Vault and Packer. Activity was detected on December 5 and announced on December 7. The company has paused new releases and is rotating credentials, and says it has found no evidence that published releases were tampered with, though signing keys and a token for its download pages may have been exposed.",
+      "take": "If you manage firewalls, cloud networking or DNS with Terraform, pin provider versions and turn off automatic upgrades in pipelines until HashiCorp confirms the all-clear. Verify checksums and signatures on any HashiCorp binary you pull, and review CI logs for unexpected provider or tool downloads since December 5.",
+      "source_name": "SecurityWeek",
+      "source_url": "https://www.securityweek.com/hashicorp-restricts-software-releases-following-cyberattack/"
+    },
+    {
+      "category": "Security advisory",
+      "headline": "December Patch Tuesday lands 1,329 Microsoft CVEs, including a wormable OLE bug",
+      "summary": "Microsoft's final Patch Tuesday of 2026 covers 1,329 CVEs and pushes the year past 6,600. The most serious new network-reachable issue is CVE-2026-135353, an unauthenticated Windows OLE out-of-bounds write described as wormable, alongside critical SharePoint RCEs (CVE-2026-130196 and CVE-2026-136562) and a .NET Framework RCE (CVE-2026-142748) that also affects Exchange and SharePoint hosts. The actively exploited Exchange spoofing flaw CVE-2026-145693 still has only an emergency mitigation, not a patch.",
+      "take": "Treat the OLE fix as the first Windows update to roll out this month, and use firewall policy to limit which segments can reach SharePoint and Exchange servers while patching catches up. Keep Microsoft's Exchange mitigation in place and confirm it has not been removed by other changes.",
+      "source_name": "The Register",
+      "source_url": "https://www.theregister.com/patches/2026/12/08/final-patch-tuesday-of-2026-puts-microsoft-on-the-naughty-list-with-1329-cves-2-zero-days/5315419"
+    },
+    {
+      "category": "Security advisory",
+      "headline": "TeamViewer fixes a CVSS 10 flaw chain in its remote access clients",
+      "summary": "TeamViewer disclosed CVE-2026-125690, a critical vulnerability chain affecting TeamViewer Remote, Tensor and ONE clients, including old versions such as 13.2, 14.7 and 15.64. The attack is network-reachable and needs no privileges or user interaction, although TeamViewer says it has no sign of exploitation and is holding back technical details. As a stopgap, its servers now only accept connections from previously connected partners; fixed versions are listed in bulletin TV-2026-1017.",
+      "take": "Find every TeamViewer install, including copies left behind by vendors and help desks, and update them. Where the tool is not sanctioned, block it at the firewall or proxy, and alert on remote-access processes appearing on servers and network management hosts.",
+      "source_name": "Network World",
+      "source_url": "https://www.networkworld.com/article/4257759/teamviewers-critical-rce-flaw-could-give-attackers-the-keys-to-the-enterprise-2.html"
+    }
+  ]
+}
