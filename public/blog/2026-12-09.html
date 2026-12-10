@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Forged eMudhra certificates still trusted by network gear, a Linux TCP port-binding hijack, and the HashiCorp release freeze | Loopback Network Briefing</title>
+<meta name="description" content="Eclypsium finds firewalls, switches and load balancers that still accept certificates from eMudhra&#x27;s broken intermediates, a nine-year-old Linux kernel bug lets local users take over TCP listeners, and HashiCorp halts releases after attackers abused its GitHub bot accounts.">
+<link rel="canonical" href="https://loopbackengineering.com/blog/2026-12-09">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Loopback Network Briefing" href="/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Loopback LLC">
+<meta property="og:url" content="https://loopbackengineering.com/blog/2026-12-09">
+<meta property="og:title" content="Forged eMudhra certificates still trusted by network gear, a Linux TCP port-binding hijack, and the HashiCorp release freeze | Loopback Network Briefing">
+<meta property="og:description" content="Eclypsium finds firewalls, switches and load balancers that still accept certificates from eMudhra&#x27;s broken intermediates, a nine-year-old Linux kernel bug lets local users take over TCP listeners, and HashiCorp halts releases after attackers abused its GitHub bot accounts.">
+<meta property="og:image" content="https://loopbackengineering.com/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Forged eMudhra certificates still trusted by network gear, a Linux TCP port-binding hijack, and the HashiCorp release freeze", "datePublished": "2026-12-09", "author": {"@type": "Organization", "name": "Loopback LLC"}, "publisher": {"@type": "Organization", "name": "Loopback LLC"}, "mainEntityOfPage": "https://loopbackengineering.com/blog/2026-12-09"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Raleway:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>
+<style>
+/* Layout: glassmorphism. A fixed aurora of soft light (cyan = data, orange = signal LED) behind frosted, translucent panels. Content sits in a single column of glass cards; the 24h clock is the hero's frosted instrument panel. */
+:root{
+  --bg:#e9eef4;
+  --bg-2:#dfe7f0;
+  --glass:rgba(255,255,255,.55);
+  --glass-strong:rgba(255,255,255,.72);
+  --glass-edge:rgba(255,255,255,.85);
+  --glass-line:rgba(16,32,48,.10);
+  --ink:#0f1a26;
+  --ink-2:#4b5a6a;
+  --accent:#b33c0c;
+  --accent-ink:#ffffff;
+  --cyan:#0b6a88;
+  --glow-a:rgba(255,128,64,.55);
+  --glow-b:rgba(40,170,210,.50);
+  --glow-c:rgba(120,140,255,.35);
+  --night:#1e2a38;
+  --night-ink:#cdd6df;
+  --shadow:0 10px 30px -12px rgba(15,30,50,.25);
+  --f-display:"Raleway", "Segoe UI", system-ui, sans-serif;
+  --f-body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#070b12; --bg-2:#0b1220;
+    --glass:rgba(255,255,255,.06); --glass-strong:rgba(255,255,255,.10); --glass-edge:rgba(255,255,255,.16); --glass-line:rgba(255,255,255,.09);
+    --ink:#eef3f8; --ink-2:#a3b1c0; --accent:#ff7d45; --accent-ink:#0a0f16; --cyan:#5fd0f0;
+    --glow-a:rgba(255,110,50,.38); --glow-b:rgba(30,160,210,.40); --glow-c:rgba(110,120,255,.28);
+    --night:#02050a; --night-ink:#8d9bab; --shadow:0 14px 40px -16px rgba(0,0,0,.7);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#070b12; --bg-2:#0b1220;
+  --glass:rgba(255,255,255,.06); --glass-strong:rgba(255,255,255,.10); --glass-edge:rgba(255,255,255,.16); --glass-line:rgba(255,255,255,.09);
+  --ink:#eef3f8; --ink-2:#a3b1c0; --accent:#ff7d45; --accent-ink:#0a0f16; --cyan:#5fd0f0;
+  --glow-a:rgba(255,110,50,.38); --glow-b:rgba(30,160,210,.40); --glow-c:rgba(110,120,255,.28);
+  --night:#02050a; --night-ink:#8d9bab; --shadow:0 14px 40px -16px rgba(0,0,0,.7);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:1.0625rem; line-height:1.6; position:relative; overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.aurora{position:fixed; inset:0; z-index:-1; pointer-events:none; background:linear-gradient(160deg, var(--bg) 0%, var(--bg-2) 100%); overflow:hidden}
+.aurora i{position:absolute; border-radius:50%; filter:blur(70px)}
+.aurora i:nth-child(1){width:46vmax; height:46vmax; left:-12vmax; top:-14vmax; background:var(--glow-b)}
+.aurora i:nth-child(2){width:38vmax; height:38vmax; right:-10vmax; top:18vh; background:var(--glow-a)}
+.aurora i:nth-child(3){width:40vmax; height:40vmax; left:20vw; bottom:-22vmax; background:var(--glow-c)}
+@media (prefers-reduced-motion: no-preference){
+  .aurora i{animation:drift 28s ease-in-out infinite alternate}
+  .aurora i:nth-child(2){animation-duration:34s}
+  .aurora i:nth-child(3){animation-duration:40s}
+  @keyframes drift{to{transform:translate(4vmax,3vmax) scale(1.08)}}
+}
+.wrap{max-width:72rem; margin:0 auto; padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px))}
+a{color:inherit}
+a:focus-visible, button:focus-visible, summary:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:8px}
+h1,h2,h3{margin:0; font-family:var(--f-display); text-wrap:balance}
+p,ul{margin:0}
+.label{font-family:var(--f-mono); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-2)}
+
+/* Shared glass surface */
+.glass, .clock, .who > div, .offer, .report, .case, .terms > div, .spec, .faq details, .addr, .more, .about .prose, .contact .brief{
+  background:var(--glass);
+  -webkit-backdrop-filter:blur(18px) saturate(1.4);
+  backdrop-filter:blur(18px) saturate(1.4);
+  border:1px solid var(--glass-edge);
+  border-radius:18px;
+  box-shadow:var(--shadow), inset 0 1px 0 var(--glass-edge);
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .glass, .clock, .who > div, .offer, .report, .case, .terms > div, .spec, .faq details, .addr, .more, .about .prose, .contact .brief{background:var(--glass-strong)}
+}
+
+/* Top bar */
+.top{position:sticky; top:env(safe-area-inset-top,0px); z-index:5; padding-block:.75rem}
+.top .wrap{display:flex; align-items:center; justify-content:space-between; gap:1rem}
+.top .wrap > *{position:relative}
+.top .wrap{background:var(--glass-strong); -webkit-backdrop-filter:blur(20px) saturate(1.5); backdrop-filter:blur(20px) saturate(1.5); border:1px solid var(--glass-edge); border-radius:999px; padding-block:.55rem; box-shadow:var(--shadow); max-width:calc(72rem - 32px); margin-inline:max(16px, env(safe-area-inset-left,0px)) max(16px, env(safe-area-inset-right,0px))}
+@media (min-width:1104px){ .top .wrap{margin-inline:auto} }
+.mark{display:flex; align-items:baseline; gap:.45rem; text-decoration:none; padding-left:.35rem}
+.mark b{font-family:var(--f-display); font-stretch:125%; font-weight:800; font-size:1.1rem; letter-spacing:.02em}
+.mark span{font-family:var(--f-mono); font-size:.78rem; color:var(--ink-2)}
+.led{display:inline-block; width:.55rem; height:.55rem; border-radius:50%; background:var(--accent); box-shadow:0 0 10px var(--accent); margin-right:.15rem; transform:translateY(-.1rem)}
+.top nav{display:flex; gap:1.2rem; align-items:center}
+.top nav a{text-decoration:none; font-size:.92rem; font-weight:500; color:var(--ink-2)}
+.top nav a:hover{color:var(--ink)}
+.top nav a.go{color:var(--accent-ink); background:var(--accent); padding:.5rem .95rem; border-radius:999px; box-shadow:0 6px 18px -6px var(--accent)}
+.burger{display:none; width:2.6rem; height:2.6rem; border-radius:999px; border:1px solid var(--glass-edge); background:var(--glass); color:var(--ink); cursor:pointer; align-items:center; justify-content:center; flex-direction:column; gap:5px; padding:0}
+.burger span{display:block; width:1.1rem; height:2px; border-radius:2px; background:currentColor; transition:transform .2s ease, opacity .2s ease}
+.top.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.top.open .burger span:nth-child(2){opacity:0}
+.top.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media (prefers-reduced-motion: reduce){ .burger span{transition:none} }
+@media (max-width:760px){
+  .burger{display:inline-flex}
+  .top .wrap{flex-wrap:wrap; border-radius:22px; row-gap:0}
+  .top nav{display:none; order:3; width:100%; flex-direction:column; align-items:stretch; gap:.15rem; padding:.5rem .1rem .35rem; margin-top:.4rem; border-top:1px solid var(--glass-line)}
+  .top.open nav{display:flex}
+  .top nav a{padding:.75rem .7rem; border-radius:12px; font-size:1rem; color:var(--ink)}
+  .top nav a:hover{background:var(--glass)}
+  .top nav a.go{text-align:center; margin-top:.35rem; padding:.8rem}
+}
+
+
+.doc .wrap{padding-block:2.5rem 3rem}
+.paper{max-width:48rem; margin:0 auto; padding:clamp(1.25rem,4vw,2.5rem); background:var(--glass-strong); -webkit-backdrop-filter:blur(18px) saturate(1.4); backdrop-filter:blur(18px) saturate(1.4); border:1px solid var(--glass-edge); border-radius:20px; box-shadow:var(--shadow)}
+.paper h1{font-stretch:112%; font-weight:750; font-size:clamp(1.8rem,4vw,2.5rem); line-height:1.1; margin-bottom:.4rem}
+.paper .meta{font-family:var(--f-mono); font-size:.8rem; color:var(--ink-2); margin-bottom:1.75rem}
+.paper h2{font-stretch:106%; font-size:1.2rem; font-weight:700; margin:2rem 0 .6rem}
+.paper p, .paper li{color:var(--ink); max-width:65ch}
+.paper p + p{margin-top:.8rem}
+.paper ul{padding-left:1.2rem; display:grid; gap:.4rem; margin:.6rem 0}
+.paper li::marker{color:var(--accent)}
+.paper a{color:var(--accent)}
+.paper table{width:100%; border-collapse:collapse; font-size:.92rem; margin:.75rem 0}
+.paper .tw{overflow-x:auto}
+.paper th, .paper td{text-align:left; vertical-align:top; padding:.6rem .7rem; border-bottom:1px solid var(--glass-line)}
+.paper th{font-family:var(--f-mono); font-weight:400; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-2)}
+.back{display:inline-block; margin-bottom:1.25rem; font-size:.92rem; color:var(--ink-2); text-decoration:none}
+.back:hover{color:var(--ink)}
+footer .legal{display:flex; flex-wrap:wrap; gap:1.1rem} footer .legal a{color:var(--ink-2); text-decoration:none} footer .legal a:hover{color:var(--ink); text-decoration:underline}
+footer .wrap{padding-block:1.5rem 2.75rem; display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem; font-size:.88rem; color:var(--ink-2); border-top:1px solid var(--glass-line)}
+
+body{margin:0}
+
+/* Raleway headlines: lining figures, no width axis */
+h1,h2,h3,.mark b,.name{font-family:var(--f-display); font-variant-numeric:lining-nums; font-stretch:normal!important}
+.mark .logo{width:1.9rem; height:1.9rem; flex:none; align-self:center}
+.mark{align-items:center}
+.mark b{letter-spacing:.06em}
+
+/* site footer */
+footer .wrap.fsite{display:grid; grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr)); gap:2rem; padding-block:2.5rem 1.5rem; border-top:1px solid var(--glass-line); font-size:.92rem}
+@media (max-width:860px){ footer .wrap.fsite{grid-template-columns:repeat(2,minmax(0,1fr))} .fbrand{grid-column:1 / -1} }
+@media (max-width:420px){ footer .wrap.fsite{grid-template-columns:minmax(0,1fr)} }
+footer .fsite nav{display:grid; gap:.45rem; align-content:start}
+footer .fsite nav a, .fbrand a{color:var(--ink-2); text-decoration:none}
+footer .fsite nav a:hover, .fbrand a:hover{color:var(--ink); text-decoration:underline}
+.fbrand{display:grid; gap:.5rem; align-content:start; color:var(--ink-2); max-width:22rem}
+.fname{font-family:var(--f-display); font-weight:800; color:var(--ink)}
+footer .wrap.fbase{padding-block:1rem 2.5rem; border-top:1px solid var(--glass-line); display:block; font-size:.85rem; color:var(--ink-2)}
+
+.paper.wide{max-width:52rem}
+.kicker{font-family:var(--f-mono); font-size:.75rem; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); margin-bottom:.5rem}
+.lede{font-size:1.1rem; color:var(--ink-2); max-width:62ch}
+.item{padding:1.4rem 0; border-top:1px solid var(--glass-line)}
+.item:first-of-type{margin-top:1.5rem}
+.item h2{margin:0 0 .5rem; font-size:1.2rem; line-height:1.3}
+.tag{display:inline-block; font-family:var(--f-mono); font-size:.7rem; letter-spacing:.06em; text-transform:uppercase; padding:.15rem .55rem; border-radius:999px; border:1px solid var(--glass-line); color:var(--cyan); margin-bottom:.55rem}
+.take{margin-top:.75rem; padding:.75rem 1rem; border-left:3px solid var(--accent); background:var(--glass); border-radius:0 12px 12px 0}
+.take b{font-family:var(--f-mono); font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); display:block; margin-bottom:.2rem}
+.src{margin-top:.6rem; font-size:.88rem; color:var(--ink-2)}
+.src a{color:var(--accent)}
+.note{margin-top:2rem; font-size:.85rem; color:var(--ink-2)}
+.list{list-style:none; padding:0!important; margin-top:1.5rem!important; gap:0!important}
+.list li{border-top:1px solid var(--glass-line); padding:1.1rem 0; max-width:none}
+.list li::marker{content:none}
+.list a.t{font-family:var(--f-display); font-weight:700; font-size:1.15rem; color:var(--ink); text-decoration:none}
+.list a.t:hover{color:var(--accent)}
+.list p{color:var(--ink-2); margin-top:.3rem}
+.pager{display:flex; justify-content:space-between; gap:1rem; margin-top:2rem; font-size:.92rem}
+.pager a{color:var(--accent); text-decoration:none}
+.cta{margin-top:2rem; padding:1rem 1.2rem; border:1px solid var(--glass-edge); border-radius:14px; background:var(--glass)}
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="/" aria-label="Loopback LLC home"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lbA" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#5fd0f0"/><stop offset="1" stop-color="#ff7d45"/></linearGradient></defs><path d="M18 14 V40 a10 10 0 0 0 10 10 H38 a12 12 0 0 0 0 -24 H18" fill="none" stroke="url(#lbA)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="14" r="6.5" fill="#ff7d45"/></svg><b>LOOPBACK</b><span>LLC</span></a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <nav id="site-nav" aria-label="Main">
+      <a href="/#services">Services</a>
+      <a href="/#experience">Experience</a>
+      <a href="/blog/" aria-current="page">Briefing</a>
+      <a class="go" href="/#contact">Request a call</a>
+    </nav>
+  </div>
+</header>
+<main class="doc">
+  <div class="wrap">
+    <article class="paper wide">
+      <a class="back" href="/blog/">← All briefings</a>
+      <p class="kicker">Network Briefing</p>
+      <h1>Forged eMudhra certificates still trusted by network gear, a Linux TCP port-binding hijack, and the HashiCorp release freeze</h1>
+      <p class="meta"><time datetime="2026-12-09">December 9, 2026</time> · Loopback engineering team</p>
+      <p class="lede">Eclypsium finds firewalls, switches and load balancers that still accept certificates from eMudhra&#x27;s broken intermediates, a nine-year-old Linux kernel bug lets local users take over TCP listeners, and HashiCorp halts releases after attackers abused its GitHub bot accounts.</p>
+<section class="item" id="item-1">
+  <span class="tag">Security advisory</span>
+  <h2>Network devices may still trust forged certificates from eMudhra&#x27;s compromised intermediates</h2>
+  <p>Eight eMudhra intermediate CAs created in 2025 had private keys so short they could be recovered from the public certificates. Browsers blocked them on October 17 and eMudhra revoked them a day later, but network devices rely on their own trust stores, which only change when vendors ship updates. In Eclypsium&#x27;s lab, older or default images of Arista EOS, NetScaler, F5 BIG-IP and Juniper vJunos-Evolved accepted a forged chain; Cisco, F5, Check Point, Fortinet, Arista and HPE Networking have published guidance.</p>
+  <div class="take"><b>What it means for your network</b><p>Record firmware versions and test what each firewall, switch, load balancer and TLS-inspecting proxy actually trusts, then apply the vendor trust-store or firmware updates. TLS inspection boxes deserve first attention because they pass that trust on to every client behind them. Also check which certificate each device presents on its own HTTPS ports.</p></div>
+  <p class="src">Source: <a href="https://eclypsium.com/blog/emudhra-ca-compromise-network-devices/" rel="noopener" target="_blank">Eclypsium</a></p>
+</section>
+<section class="item" id="item-2">
+  <span class="tag">Security advisory</span>
+  <h2>Linux kernel TCP bind flaw lets a local user take over another service&#x27;s port</h2>
+  <p>CVE-2026-143532 (CVSS 7.8) sits in the kernel&#x27;s TCP port-binding shortcut and has been present since kernel 4.11 in 2017. An unprivileged attacker allowed to bind ports can listen on the same address and port as a victim service and read or take over its traffic without breaking the real listener, provided the service listens on the IPv4 wildcard address and not on IPv6 for the same port. Fixes are in 7.4-rc4 and stable releases 6.1.194, 6.6.164, 6.12.121, 6.18.67 and 7.3.8, and a public proof of concept exists.</p>
+  <div class="take"><b>What it means for your network</b><p>The exposure is highest on multi-tenant Linux hosts, jump servers and anything running untrusted code, so prioritize kernel updates there. Ask your appliance vendors whether their Linux-based images are affected, and where practical bind services to specific addresses instead of 0.0.0.0.</p></div>
+  <p class="src">Source: <a href="https://www.theregister.com/security/2026/12/08/nine-year-old-linux-kernel-bug-could-let-attackers-snoop-hijack-network-traffic/5315371" rel="noopener" target="_blank">The Register</a></p>
+</section>
+<section class="item" id="item-3">
+  <span class="tag">Cloud</span>
+  <h2>HashiCorp freezes releases after attackers abuse its GitHub bot accounts</h2>
+  <p>HashiCorp said attackers used two of its GitHub bot accounts to plant credential-stealing code in 12 repositories, including the AWS, Google Cloud and Azure Terraform providers, Vault and Packer. Activity was detected on December 5 and announced on December 7. The company has paused new releases and is rotating credentials, and says it has found no evidence that published releases were tampered with, though signing keys and a token for its download pages may have been exposed.</p>
+  <div class="take"><b>What it means for your network</b><p>If you manage firewalls, cloud networking or DNS with Terraform, pin provider versions and turn off automatic upgrades in pipelines until HashiCorp confirms the all-clear. Verify checksums and signatures on any HashiCorp binary you pull, and review CI logs for unexpected provider or tool downloads since December 5.</p></div>
+  <p class="src">Source: <a href="https://www.securityweek.com/hashicorp-restricts-software-releases-following-cyberattack/" rel="noopener" target="_blank">SecurityWeek</a></p>
+</section>
+<section class="item" id="item-4">
+  <span class="tag">Security advisory</span>
+  <h2>December Patch Tuesday lands 1,329 Microsoft CVEs, including a wormable OLE bug</h2>
+  <p>Microsoft&#x27;s final Patch Tuesday of 2026 covers 1,329 CVEs and pushes the year past 6,600. The most serious new network-reachable issue is CVE-2026-135353, an unauthenticated Windows OLE out-of-bounds write described as wormable, alongside critical SharePoint RCEs (CVE-2026-130196 and CVE-2026-136562) and a .NET Framework RCE (CVE-2026-142748) that also affects Exchange and SharePoint hosts. The actively exploited Exchange spoofing flaw CVE-2026-145693 still has only an emergency mitigation, not a patch.</p>
+  <div class="take"><b>What it means for your network</b><p>Treat the OLE fix as the first Windows update to roll out this month, and use firewall policy to limit which segments can reach SharePoint and Exchange servers while patching catches up. Keep Microsoft&#x27;s Exchange mitigation in place and confirm it has not been removed by other changes.</p></div>
+  <p class="src">Source: <a href="https://www.theregister.com/patches/2026/12/08/final-patch-tuesday-of-2026-puts-microsoft-on-the-naughty-list-with-1329-cves-2-zero-days/5315419" rel="noopener" target="_blank">The Register</a></p>
+</section>
+<section class="item" id="item-5">
+  <span class="tag">Security advisory</span>
+  <h2>TeamViewer fixes a CVSS 10 flaw chain in its remote access clients</h2>
+  <p>TeamViewer disclosed CVE-2026-125690, a critical vulnerability chain affecting TeamViewer Remote, Tensor and ONE clients, including old versions such as 13.2, 14.7 and 15.64. The attack is network-reachable and needs no privileges or user interaction, although TeamViewer says it has no sign of exploitation and is holding back technical details. As a stopgap, its servers now only accept connections from previously connected partners; fixed versions are listed in bulletin TV-2026-1017.</p>
+  <div class="take"><b>What it means for your network</b><p>Find every TeamViewer install, including copies left behind by vendors and help desks, and update them. Where the tool is not sanctioned, block it at the firewall or proxy, and alert on remote-access processes appearing on servers and network management hosts.</p></div>
+  <p class="src">Source: <a href="https://www.networkworld.com/article/4257759/teamviewers-critical-rce-flaw-could-give-attackers-the-keys-to-the-enterprise-2.html" rel="noopener" target="_blank">Network World</a></p>
+</section>
+      <p class="note">Summaries are written by Loopback in our own words; follow the source links for the full reporting and vendor guidance. Nothing here is a substitute for checking your own vendor advisories before you change a production network.</p>
+      <div class="cta"><p>Planning a firewall migration or a change window that one of these items affects? <a href="/#contact">Request a call</a> and we will talk it through.</p></div>
+      <nav class="pager" aria-label="More briefings"><a href="/blog/2026-12-08">← December 8, 2026</a><a href="/blog/2026-12-10">December 10, 2026 →</a></nav>
+    </article>
+  </div>
+</main>
+<footer>
+  <div class="wrap fsite">
+    <div class="fbrand">
+      <p class="fname">Loopback LLC</p>
+      <p>Senior-led network and firewall engineering for US MSPs and enterprise IT teams.</p>
+      <p><a href="mailto:contact@loopbackengineering.com">contact@loopbackengineering.com</a></p>
+    </div>
+    <nav aria-label="Services"><p class="label">Services</p>
+      <a href="/#services">Network &amp; data center engineering</a>
+      <a href="/#services">Firewall &amp; security infrastructure</a>
+      <a href="/#services">Change execution &amp; support</a>
+      <a href="/#overnight">US overnight windows</a>
+    </nav>
+    <nav aria-label="Company"><p class="label">Company</p>
+      <a href="/#who">Who we help</a>
+      <a href="/#about">Leadership</a>
+      <a href="/#experience">Selected work</a>
+      <a href="/#working">How engagements run</a>
+      <a href="/#faq">FAQ</a>
+      <a href="/blog/">Network Briefing</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+    <nav aria-label="Legal"><p class="label">Legal</p>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms of Use</a>
+      <a href="/cookies">Cookie Policy</a>
+    </nav>
+  </div>
+  <div class="wrap fbase"><p>© 2026 Loopback LLC, a Wyoming limited liability company.</p></div>
+</footer>
+<script>
+(function(){
+  var top=document.querySelector('.top'), btn=top&&top.querySelector('.burger'), nav=document.getElementById('site-nav'); if(!btn||!nav) return;
+  function set(open){ top.classList.toggle('open',open); btn.setAttribute('aria-expanded',open?'true':'false'); btn.setAttribute('aria-label',open?'Close menu':'Open menu'); }
+  btn.addEventListener('click',function(){ set(!top.classList.contains('open')); });
+  nav.addEventListener('click',function(ev){ if(ev.target.closest('a')) set(false); });
+  document.addEventListener('keydown',function(ev){ if(ev.key==='Escape'&&top.classList.contains('open')){ set(false); btn.focus(); } });
+})();
+</script>
+</body>
+</html>
