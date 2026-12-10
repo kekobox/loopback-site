@@ -274,6 +274,15 @@ def update_home(posts):
     if a not in s or b not in s:
         fail("index.html is missing the BRIEFING markers")
     s = s[: s.index(a) + len(a)] + "\n" + teaser(posts) + "\n" + s[s.index(b):]
+    a, b = "<!-- HERO-BRIEFING:START -->", "<!-- HERO-BRIEFING:END -->"
+    if a in s and b in s:
+        hero = ""
+        if posts:
+            p = posts[0]
+            d = date.fromisoformat(p["date"])
+            hero = (f'      <a class="ticker" href="/blog/{p["date"]}"><b>Briefing · {d.strftime("%b")} {d.day}</b>'
+                    f'<span>{e(p["items"][0]["headline"])}</span><i aria-hidden="true">→</i></a>')
+        s = s[: s.index(a) + len(a)] + "\n" + hero + ("\n" if hero else "") + s[s.index(b):]
     f.write_text(s, encoding="utf-8")
 
 

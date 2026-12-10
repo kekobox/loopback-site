@@ -306,6 +306,11 @@ h1,h2,h3,.mark b,.name{font-family:var(--f-display); font-variant-numeric:lining
 .mark b{letter-spacing:.06em}
 
 /* v3 additions */
+.ticker{justify-self:start; min-width:0; display:inline-flex; align-items:center; gap:.6rem; max-width:100%; padding:.4rem .9rem .4rem .45rem; border-radius:999px; background:var(--glass-strong); border:1px solid var(--glass-edge); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); color:var(--ink); text-decoration:none; font-size:.9rem; line-height:1.3}
+.ticker b{flex:none; font-family:var(--f-mono); font-weight:500; font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; padding:.25rem .6rem; border-radius:999px; background:var(--accent); color:var(--accent-ink)}
+.ticker span{overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0}
+.ticker i{flex:none; font-style:normal; color:var(--accent)}
+.ticker:hover span{color:var(--accent)}
 .eyebrow{color:var(--accent)}
 .proof{list-style:none; margin:.5rem 0 0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.75rem; max-width:52rem}
 @media (max-width:700px){ .proof{grid-template-columns:minmax(0,1fr)} }
@@ -388,6 +393,9 @@ footer .wrap.fbase{padding-block:1rem 2.5rem; border-top:1px solid var(--glass-l
   <section class="hero">
     <canvas class="fibers" aria-hidden="true"></canvas>
     <div class="wrap">
+<!-- HERO-BRIEFING:START -->
+      <a class="ticker" href="/blog/2026-12-10"><b>Briefing · Dec 10</b><span>Palo Alto Networks sees exploit attempts against a PAN-OS SAML signature flaw</span><i aria-hidden="true">→</i></a>
+<!-- HERO-BRIEFING:END -->
       <p class="label eyebrow">Enterprise network &amp; security consulting</p>
       <h1>Complex network changes. <em>Delivered with confidence.</em></h1>
       <p class="lede">Senior-led firewall migrations, data center networking, routing and scheduled after-hours change execution for US MSPs and enterprise IT teams.</p>
