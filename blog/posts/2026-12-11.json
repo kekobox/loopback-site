@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-11",
+  "title": "Exploited FortiManager flaw, Cisco ASA and FTD fixes due December 16, and Cloudflare pulls 1.1.1.1 from Belgium",
+  "summary": "Fortinet confirms attacks on a critical FortiManager authentication flaw, Cisco pre-announces firewall advisories for December 16, Cloudflare will switch off its public resolver in Belgium on January 2, and the Internet Society weighs in on the US ban on carrier RETN.",
+  "items": [
+    {
+      "category": "Security advisory",
+      "headline": "Fortinet confirms in-the-wild attacks on a critical FortiManager authentication flaw",
+      "summary": "Fortinet says CVE-2026-147577, an improper authentication bug rated CVSS 9.6, has been exploited against FortiManager. An attacker with no credentials can send crafted HTTP or HTTPS requests to run code on FortiManager, FortiAnalyzer and their cloud versions before 8.0.3 and 7.6.9, and Fortinet has published indicators of compromise. The same batch also fixes critical flaws in FortiManager and FortiAnalyzer (CVE-2026-149137), FortiWeb (CVE-2026-142383) and FortiAuthenticator (CVE-2026-149138).",
+      "take": "Move FortiManager and FortiAnalyzer to 8.0.3 or 7.6.9 or later, and until then allow the web interface only from administrator addresses or turn HTTP/HTTPS off on exposed interfaces. A compromised manager can push changes to every firewall it controls, so check it against Fortinet's indicators and review recent policy pushes and admin accounts.",
+      "source_name": "SecurityWeek",
+      "source_url": "https://www.securityweek.com/fortinet-warns-of-exploited-fortimanager-vulnerability/"
+    },
+    {
+      "category": "Security advisory",
+      "headline": "Cisco will publish ASA and FTD security advisories on December 16",
+      "summary": "Cisco PSIRT posted an advance notice on December 10 saying it will release advisories for Secure Firewall ASA and Secure Firewall Threat Defense software on December 16. The notice does not name CVEs, severities or the number of advisories, but it says no workarounds exist and that fixed releases will be listed when the advisories go out.",
+      "take": "Book a change window for the week of December 16 now and make sure you know the exact ASA and FTD versions on every appliance, including the standby units in HA pairs. With no workarounds on offer, the fastest response will be the team that already has images staged and a tested rollback plan.",
+      "source_name": "Cisco",
+      "source_url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-notice-j8koP0jH"
+    },
+    {
+      "category": "Networking",
+      "headline": "Cloudflare will stop answering 1.1.1.1 queries in Belgium from January 2",
+      "summary": "Cloudflare plans to withdraw its public DNS resolver for users geolocated in Belgium on January 2, 2027, rather than comply with a March 2025 Brussels Commercial Court order to block unlicensed sports streams. The order came at the request of DAZN and The 12th Player and carries fines of 100,000 euros per day; Cloudflare is appealing, but not in time. Google Public DNS stays available because Google complied, while Cisco has pulled OpenDNS from Belgium once before.",
+      "take": "If any Belgian sites, branch routers, firewalls or DHCP scopes point at 1.1.1.1 or 1.0.0.1, change them to your own resolvers or an ISP resolver before January 2. Also check for users outside Belgium who might be geolocated there, since the cutoff follows geolocation, and look for hard-coded resolvers in appliance configs.",
+      "source_name": "The Register",
+      "source_url": "https://www.theregister.com/networks/2026/12/10/cloudflare-to-ditch-belgian-dns-service-rather-than-play-copyright-cop/5315913"
+    },
+    {
+      "category": "Policy",
+      "headline": "Internet Society warns the US ban on RETN could cut off networks that rely on it",
+      "summary": "The Internet Society said on Thursday that the Bureau of Industry and Security's order barring RETN from serving the US, or US persons abroad, sets a harmful precedent for the global internet. Under the order, carriers operating in the US may not carry RETN traffic, peer with it or route its traffic over BGP, and the compliance deadline falls over the holidays. Operators quoted in the report say networks that are single-homed behind RETN could lose reach to US-owned networks and CDNs.",
+      "take": "Check whether any of your transit providers, or the providers behind your remote sites and partners, buy upstream from RETN. If a site or service depends on a single path through it, arrange a second upstream before the cutoff and watch for path changes toward US cloud and CDN prefixes.",
+      "source_name": "The Register",
+      "source_url": "https://www.theregister.com/networks/2026/12/11/internet-society-warns-us-ban-on-carrier-retn-threatens-the-open-internet/5315987"
+    },
+    {
+      "category": "Security advisory",
+      "headline": "Cisco finalizes Node.js and Brotli advisory with Nexus Guest Shell fixes",
+      "summary": "Cisco marked its advisory on four Node.js and Brotli flaws as final on December 9, including CVE-2026-111497, an out-of-bounds write in the Brotli decoder that could allow code execution. Nexus 3000 and 9000 switches in standalone NX-OS mode are fixed through Guestshell 4.9 or NX-OS 10.3.11, 10.4.9, 10.5.7, 10.6.5 or 10.7.1, and other affected products include Duo Network Gateway and Optical Network Controller. Proof-of-concept code exists but Cisco knows of no malicious use, and IOS XE, IOS XR, ASA, FTD, ISE and Catalyst SD-WAN are not affected.",
+      "take": "On Nexus switches, check whether Guest Shell is enabled; if nobody uses it, disabling it removes the exposure, otherwise plan the Guestshell or NX-OS upgrade for your train. Virtualized Infrastructure Manager will not get a fix, so any remaining deployments should be isolated or retired.",
+      "source_name": "Cisco",
+      "source_url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-oct2026-node-js-Jj3SQ19u"
+    },
+    {
+      "category": "Data center",
+      "headline": "AI buildouts nearly double Ethernet adapter revenue as 800G NICs gain ground",
+      "summary": "Dell'Oro Group reports that Ethernet controller and adapter revenue nearly doubled year over year in the third quarter of 2026 to more than 6 billion dollars. Adapters for back-end AI networks grew more than 100 percent and front-end adapters nearly 80 percent, with smart NICs rising on demand for CPU offload. The firm says buyers of back-end AI fabrics are moving from 400 Gbps to 800 Gbps NICs as GPU and XPU racks ship with more NICs per accelerator.",
+      "take": "If you are planning GPU capacity for 2027, design leaf and spine ports, optics and cabling around 800G server links rather than 400G. Smart NICs on front-end servers also change where policy and telemetry live, so involve the network team in that choice early.",
+      "source_name": "Dell'Oro Group via PR Newswire",
+      "source_url": "https://finance.yahoo.com/technology/articles/ai-network-buildouts-drive-ethernet-130000234.html"
+    }
+  ]
+}

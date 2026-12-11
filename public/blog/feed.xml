@@ -6,7 +6,14 @@
   <atom:link href="https://loopbackengineering.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Daily notes from Loopback on network, firewall, security and cloud news, with what each item means for the networks we run.</description>
   <language>en-us</language>
-  <lastBuildDate>Thu, 10 Dec 2026 07:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 11 Dec 2026 07:00:00 +0000</lastBuildDate>
+  <item>
+    <title>Exploited FortiManager flaw, Cisco ASA and FTD fixes due December 16, and Cloudflare pulls 1.1.1.1 from Belgium</title>
+    <link>https://loopbackengineering.com/blog/2026-12-11</link>
+    <guid isPermaLink="true">https://loopbackengineering.com/blog/2026-12-11</guid>
+    <pubDate>Fri, 11 Dec 2026 07:00:00 +0000</pubDate>
+    <description>Fortinet confirms attacks on a critical FortiManager authentication flaw, Cisco pre-announces firewall advisories for December 16, Cloudflare will switch off its public resolver in Belgium on January 2, and the Internet Society weighs in on the US ban on carrier RETN.</description>
+  </item>
   <item>
     <title>Exploited PAN-OS SAML flaw, an F5 APM zero-day and another Cisco email gateway attack</title>
     <link>https://loopbackengineering.com/blog/2026-12-10</link>
