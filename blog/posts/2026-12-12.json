@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-12",
+  "title": "Citrix fixes 14 NetScaler flaws, PAN-OS SAML fixes land as CISA sets a deadline, and Microsoft rushes a second IIS patch",
+  "summary": "Six critical NetScaler bugs, fixed PAN-OS builds and a December 24 federal deadline for the exploited SAML flaw, an out-of-band IIS update, a mod_http2 fix in Apache 2.4.72, a Cisco SNMPv3 ACL issue with no fix planned, and a Cloudflare R2 price rise.",
+  "items": [
+    {
+      "category": "Security advisory",
+      "headline": "Citrix patches 14 NetScaler ADC, Gateway and SVM flaws, six of them critical",
+      "summary": "Citrix released fixes on December 10 for 14 vulnerabilities across NetScaler ADC, Gateway, SVM and Console. The critical ones include memory overflows in Gateway and AAA virtual servers (CVE-2026-141111) and in load balancing and content switching (CVE-2026-141112), an SVM authentication bypass (CVE-2026-141110), and datapath bugs in features such as CGNAT, NAT64 and GRE/VXLAN (CVE-2026-141113). Fixed builds are 14.1-73.64 and 13.1-64.43, with 13.1-37.296 for FIPS/NDcPP, and none of the 14 are reported as exploited so far.",
+      "take": "Schedule ADC and Gateway upgrades to 14.1-73.64 or 13.1-64.43 soon, starting with appliances that expose Gateway or AAA virtual servers to the internet. Make sure SVM and Console management addresses are reachable only from a management network, and move NetScaler Console to 14.1-74.36.",
+      "source_name": "SecurityOnline",
+      "source_url": "https://securityonline.info/citrix-netscaler-security-update-cve-2026-141122/"
+    },
+    {
+      "category": "Security advisory",
+      "headline": "Fixed PAN-OS builds are out for the exploited SAML flaw, and CISA sets a December 24 deadline",
+      "summary": "Palo Alto Networks has published fixed hotfix builds for CVE-2026-0342, the SAML signature validation flaw that attackers are already probing, across PAN-OS 12.2, 12.1, 11.2, 11.1 and 10.2 plus Prisma Access. CISA added the bug to its Known Exploited Vulnerabilities catalog and gave federal agencies until December 24 to fix it. Only firewalls and Panorama that use a SAML authentication profile for GlobalProtect, the management interface or Captive Portal are exposed.",
+      "take": "Check whether any SAML profile is in use for GlobalProtect, admin login or Captive Portal, and if so upgrade to the hotfix listed for your train (for example 11.2.16-h4 or 10.2.18-h16). Until then, keep the management interface and the authentication portal limited to trusted internal addresses, knowing that this only partly reduces the risk.",
+      "source_name": "The Hacker News",
+      "source_url": "https://thehackernews.com/2026/12/palo-alto-networks-warns-of-exploited.html"
+    },
+    {
+      "category": "Security advisory",
+      "headline": "Microsoft ships an emergency fix for a second exploited IIS flaw",
+      "summary": "Microsoft issued out-of-band Windows updates on December 10 for CVE-2026-105519, an IIS path-handling bug it found while investigating the NemesIIS flaw patched two days earlier. Apps that use ASP.NET Forms authentication with configuration-based access rules can have those rules bypassed, and depending on the setup an unauthenticated attacker may reach protected functions or run code. Microsoft says it is being exploited, and the cumulative updates also carry the NemesIIS fix.",
+      "take": "Install the out-of-band KB for each Windows Server version running IIS and reboot, because the fix is not active until the restart. If your IIS sites sit behind Azure Front Door, Microsoft suggests a custom WAF rule to block attacks while you patch, and check classic ASP.NET servers for signs that machine keys were stolen.",
+      "source_name": "BleepingComputer",
+      "source_url": "https://www.bleepingcomputer.com/news/security/microsoft-releases-emergency-patch-for-new-iis-zero-day-exploited-in-attacks/"
+    },
+    {
+      "category": "Security advisory",
+      "headline": "Apache HTTP Server 2.4.72 fixes a critical mod_http2 memory bug and 13 other issues",
+      "summary": "The Apache project released 2.4.72 to fix CVE-2026-137827, a race in mod_http2 that can corrupt heap memory and might allow code execution in versions 2.4.17 through 2.4.71. It only bites when HTTP/2 is enabled and the server does reverse DNS lookups on clients, either through HostnameLookups On or a Require host rule. The release also fixes a mod_ssl use-after-free on HTTP/2 connections (CVE-2026-130807), and no attacks had been reported at the time of writing.",
+      "take": "Upgrade Apache reverse proxies and web front ends to 2.4.72, starting with any that have HTTP/2 enabled and use Require host. Turning HTTP/2 off avoids this bug as a stopgap, and if you drop a Require host rule, put an equivalent access control in place first.",
+      "source_name": "Security Affairs",
+      "source_url": "https://securityaffairs.com/205175/hacking/apache-http-server-2-4-72-fixes-critical-flaw-and-13-additional-vulnerabilities.html"
+    },
+    {
+      "category": "Security advisory",
+      "headline": "Cisco says long SNMPv3 config lines on IOS and IOS XE can silently drop their ACL, with no fix planned",
+      "summary": "Cisco finalized its advisory for CVE-2025-20151 on December 10. On IOS and IOS XE devices with SNMPv3, the stored user line can grow past 255 characters, get cut off on reload and lose its ACL, so someone with valid SNMPv3 credentials can poll the device from a source that should be denied. Cisco does not plan a software fix, though IOS XE 27.1.1 and later reject configurations over the limit.",
+      "take": "Audit SNMPv3 user lines in startup configs for length and check that the ACL name survives a reload. The simplest workaround is to attach the ACL to the SNMPv3 group instead of the user, or to shorten user, group and ACL names.",
+      "source_name": "Cisco Security Advisory",
+      "source_url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-snmpv3-qKEYvzsy"
+    },
+    {
+      "category": "Cloud",
+      "headline": "Cloudflare raises R2 Standard storage prices by about 23%",
+      "summary": "Cloudflare is moving R2 Standard storage from $0.015 to $0.0185 per GB per month, citing rising hardware costs. New or restarted pay-as-you-go subscriptions pay the new rate from January 1, existing ones from March 15, and contract customers keep their rates until renewal. Egress stays free, and Infrequent Access and operation charges do not change.",
+      "take": "If backups, logs or packet captures land in R2, rework 2027 storage budgets with the new rate. Moving rarely read data to Infrequent Access can help, but factor in its retrieval fee and 30-day minimum before you shift log archives that get queried during incidents.",
+      "source_name": "Network World",
+      "source_url": "https://www.networkworld.com/article/4259084/cloudflare-raises-r2-storage-rates-by-23-putting-cloud-budgets-under-pressure.html"
+    }
+  ]
+}
