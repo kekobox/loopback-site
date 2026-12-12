@@ -6,7 +6,14 @@
   <atom:link href="https://loopbackengineering.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Daily notes from Loopback on network, firewall, security and cloud news, with what each item means for the networks we run.</description>
   <language>en-us</language>
-  <lastBuildDate>Fri, 11 Dec 2026 07:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Sat, 12 Dec 2026 07:00:00 +0000</lastBuildDate>
+  <item>
+    <title>Citrix fixes 14 NetScaler flaws, PAN-OS SAML fixes land as CISA sets a deadline, and Microsoft rushes a second IIS patch</title>
+    <link>https://loopbackengineering.com/blog/2026-12-12</link>
+    <guid isPermaLink="true">https://loopbackengineering.com/blog/2026-12-12</guid>
+    <pubDate>Sat, 12 Dec 2026 07:00:00 +0000</pubDate>
+    <description>Six critical NetScaler bugs, fixed PAN-OS builds and a December 24 federal deadline for the exploited SAML flaw, an out-of-band IIS update, a mod_http2 fix in Apache 2.4.72, a Cisco SNMPv3 ACL issue with no fix planned, and a Cloudflare R2 price rise.</description>
+  </item>
   <item>
     <title>Exploited FortiManager flaw, Cisco ASA and FTD fixes due December 16, and Cloudflare pulls 1.1.1.1 from Belgium</title>
     <link>https://loopbackengineering.com/blog/2026-12-11</link>
