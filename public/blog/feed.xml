@@ -6,7 +6,14 @@
   <atom:link href="https://loopbackengineering.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Daily notes from Loopback on network, firewall, security and cloud news, with what each item means for the networks we run.</description>
   <language>en-us</language>
-  <lastBuildDate>Fri, 11 Dec 2026 07:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Sun, 13 Dec 2026 07:00:00 +0000</lastBuildDate>
+  <item>
+    <title>A NetScaler bootkit that survives upgrades, 238 hijacked FortiGates and six NGINX fixes</title>
+    <link>https://loopbackengineering.com/blog/2026-12-13</link>
+    <guid isPermaLink="true">https://loopbackengineering.com/blog/2026-12-13</guid>
+    <pubDate>Sun, 13 Dec 2026 07:00:00 +0000</pubDate>
+    <description>Google details a NetScaler bootkit used by a suspected China-nexus espionage group, a leaky ransomware server exposes 238 backdoored FortiGate firewalls, NGINX ships six security fixes, and Intel shows how NIC drivers can let a VM break out to the host.</description>
+  </item>
   <item>
     <title>Exploited FortiManager flaw, Cisco ASA and FTD fixes due December 16, and Cloudflare pulls 1.1.1.1 from Belgium</title>
     <link>https://loopbackengineering.com/blog/2026-12-11</link>
