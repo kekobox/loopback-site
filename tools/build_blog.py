@@ -26,6 +26,8 @@ BLOG_DESC = ("Daily notes from Loopback on network, firewall, security and cloud
              "news, with what each item means for the networks we run.")
 CATEGORIES = ["Security advisory", "Threat activity", "Networking", "Data center",
               "Cloud", "AI & infrastructure", "Tools", "Outage", "Policy"]
+TITLE_MAX = 60               # Google shows about 60 characters of a title
+TITLE_RULE_FROM = "2026-12-17"  # earlier posts were published before the limit
 STATIC_PAGES = [("/", None), ("/privacy", None), ("/terms", None), ("/cookies", None)]
 
 e = lambda s: html.escape(str(s), quote=True)
@@ -45,6 +47,8 @@ def validate(p, path):
         fail(f"{path.name}: bad date {p['date']!r}")
     if path.stem != p["date"]:
         fail(f"{path.name}: file name must equal date")
+    if p["date"] >= TITLE_RULE_FROM and len(p["title"]) > TITLE_MAX:
+        fail(f"{path.name}: title is {len(p['title'])} chars, keep it to {TITLE_MAX} or fewer")
     if not 3 <= len(p["items"]) <= 10:
         fail(f"{path.name}: needs 3-10 items")
     for i, it in enumerate(p["items"], 1):
@@ -92,6 +96,8 @@ BLOG_CSS = """
 .tag{display:inline-block; font-family:var(--f-mono); font-size:.7rem; letter-spacing:.06em; text-transform:uppercase; padding:.15rem .55rem; border-radius:999px; border:1px solid var(--glass-line); color:var(--cyan); margin-bottom:.55rem}
 .take{margin-top:.75rem; padding:.75rem 1rem; border-left:3px solid var(--accent); background:var(--glass); border-radius:0 12px 12px 0}
 .take b{font-family:var(--f-mono); font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); display:block; margin-bottom:.2rem}
+.item h2 a.anchor{color:inherit; text-decoration:none}
+.item h2 a.anchor:hover{color:var(--accent)}
 .src{margin-top:.6rem; font-size:.88rem; color:var(--ink-2)}
 .src a{color:var(--accent)}
 .note{margin-top:2rem; font-size:.85rem; color:var(--ink-2)}
@@ -115,6 +121,27 @@ MENU_JS = """<script>
   document.addEventListener('keydown',function(ev){ if(ev.key==='Escape'&&top.classList.contains('open')){ set(false); btn.focus(); } });
 })();
 </script>"""
+
+
+CVE_RE = re.compile(r"CVE-\d{4}-\d{4,}", re.I)
+
+
+def anchors(items):
+    """Stable, readable fragment ids: the CVE if the headline names one, else a slug of its first words."""
+    seen, out = set(), []
+    for it in items:
+        m = CVE_RE.search(it["headline"])
+        if m:
+            a = m.group(0).lower()
+        else:
+            words = re.findall(r"[a-z0-9]+", it["headline"].lower())
+            a = "-".join(words[:6]) or "item"
+        base, k = a, 2
+        while a in seen:
+            a, k = f"{base}-{k}", k + 1
+        seen.add(a)
+        out.append(a)
+    return out
 
 
 def nice_date(d):
@@ -173,10 +200,10 @@ NOTE = ("Summaries are written by Loopback in our own words; follow the source l
 
 def post_body(p, prev_p, next_p):
     items = []
-    for n, it in enumerate(p["items"], 1):
-        items.append(f"""<section class="item" id="item-{n}">
+    for n, (it, a) in enumerate(zip(p["items"], anchors(p["items"])), 1):
+        items.append(f"""<section class="item" id="{e(a)}"><span id="item-{n}"></span>
   <span class="tag">{e(it['category'])}</span>
-  <h2>{e(it['headline'])}</h2>
+  <h2><a class="anchor" href="#{e(a)}">{e(it['headline'])}</a></h2>
   <p>{e(it['summary'])}</p>
   <div class="take"><b>What it means for your network</b><p>{e(it['take'])}</p></div>
   <p class="src">Source: <a href="{e(it['source_url'])}" rel="noopener" target="_blank">{e(it['source_name'])}</a></p>
@@ -242,6 +269,8 @@ def sitemap(posts):
     old = (PUB / "sitemap.xml").read_text(encoding="utf-8")
     lastmods = dict(re.findall(r"<loc>https://loopbackengineering\.com(/[^<]*)</loc><lastmod>([^<]+)</lastmod>", old))
     rows = [(p, lastmods.get(p, "2026-11-09")) for p, _ in STATIC_PAGES]
+    if posts:  # the homepage carries the latest Briefing cards, so it changes with every post
+        rows[0] = ("/", max(rows[0][1], posts[0]["date"]))
     if posts:
         rows.append(("/blog/", posts[0]["date"]))
         rows += [(f"/blog/{p['date']}", p["date"]) for p in posts]
@@ -254,9 +283,9 @@ def teaser(posts):
         return '        <p class="intro">Our daily notes on network, firewall and security news start soon.</p>'
     p = posts[0]
     cards = "\n".join(
-        f'          <li><a href="/blog/{p["date"]}#item-{n}"><span class="tag">{e(it["category"])}</span>'
+        f'          <li><a href="/blog/{p["date"]}#{e(a)}"><span class="tag">{e(it["category"])}</span>'
         f'<strong>{e(it["headline"])}</strong></a></li>'
-        for n, it in enumerate(p["items"][:3], 1))
+        for it, a in list(zip(p["items"], anchors(p["items"])))[:3])
     return f"""        <p class="intro">Each morning we pick the advisories, incidents and releases that matter to enterprise network and firewall teams, and add a short note on what to do about them.</p>
         <ul class="bcards">
 {cards}
@@ -304,7 +333,7 @@ def main():
                          "mainEntityOfPage": f"{SITE}/blog/{p['date']}"}).replace("</", "<\\/")
         extra = f'<script type="application/ld+json">{ld}</script>\n'
         (OUT / f"{p['date']}.html").write_text(
-            page(f"{p['title']} | Loopback {BLOG_TITLE}", p["summary"], f"/blog/{p['date']}",
+            page(f"{p['title']} | Loopback", p["summary"], f"/blog/{p['date']}",
                  post_body(p, newer, older), css, header, tail, extra), encoding="utf-8")
     (OUT / "index.html").write_text(
         page(f"{BLOG_TITLE} | Loopback LLC", BLOG_DESC, "/blog/", index_body(posts), css, header, tail),

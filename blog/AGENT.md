@@ -31,7 +31,8 @@ Do not cover general world news, politics, markets or stock prices, rumours, or 
 - **"What it means for your network"** (`take`): 1–3 practical sentences for an enterprise network or firewall team. Concrete actions such as upgrade target, management-plane restriction, what to check in logs. No fear-mongering, no sales pitch, and never promise outcomes.
 - Voice: "we" as Loopback. Do not claim we have clients affected, do not invent experience, testimonials or certifications, and do not mention any client by name.
 - US English. No HTML inside text fields. No emojis.
-- `title`: one line naming the top 2–3 stories. `summary`: one or two sentences, used as the meta description and in the index.
+- `title`: one line, **60 characters or fewer** (the build fails otherwise), naming the top story first and then one or two more. Search results cut long titles, so put the most searchable words (vendor, product, CVE) at the start. `summary`: one or two sentences, used as the meta description and in the index.
+- `headline`: when an item is about one specific vulnerability, include its CVE ID in the headline (for example, `Citrix fixes NetScaler SVM auth bypass CVE-2026-141110`). The CVE becomes the item's link anchor (`/blog/<date>#cve-…`), so people searching for that CVE land on the right item. Otherwise the anchor is made from the headline's first words.
 
 ## JSON format
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Exploited PAN-OS SAML flaw, an F5 APM zero-day and another Cisco email gateway attack | Loopback Network Briefing</title>
+<title>Exploited PAN-OS SAML flaw, an F5 APM zero-day and another Cisco email gateway attack | Loopback</title>
 <meta name="description" content="Palo Alto Networks reports exploit attempts against a PAN-OS SAML signature flaw, F5 and Cisco both have actively exploited bugs added to CISA KEV, attackers jump on the NemesIIS .NET flaw, and Arista, WatchGuard and Ivanti ship large fix batches.">
 <link rel="canonical" href="https://loopbackengineering.com/blog/2026-12-10">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Loopback LLC">
 <meta property="og:url" content="https://loopbackengineering.com/blog/2026-12-10">
-<meta property="og:title" content="Exploited PAN-OS SAML flaw, an F5 APM zero-day and another Cisco email gateway attack | Loopback Network Briefing">
+<meta property="og:title" content="Exploited PAN-OS SAML flaw, an F5 APM zero-day and another Cisco email gateway attack | Loopback">
 <meta property="og:description" content="Palo Alto Networks reports exploit attempts against a PAN-OS SAML signature flaw, F5 and Cisco both have actively exploited bugs added to CISA KEV, attackers jump on the NemesIIS .NET flaw, and Arista, WatchGuard and Ivanti ship large fix batches.">
 <meta property="og:image" content="https://loopbackengineering.com/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -175,6 +175,8 @@ footer .wrap.fbase{padding-block:1rem 2.5rem; border-top:1px solid var(--glass-l
 .tag{display:inline-block; font-family:var(--f-mono); font-size:.7rem; letter-spacing:.06em; text-transform:uppercase; padding:.15rem .55rem; border-radius:999px; border:1px solid var(--glass-line); color:var(--cyan); margin-bottom:.55rem}
 .take{margin-top:.75rem; padding:.75rem 1rem; border-left:3px solid var(--accent); background:var(--glass); border-radius:0 12px 12px 0}
 .take b{font-family:var(--f-mono); font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); display:block; margin-bottom:.2rem}
+.item h2 a.anchor{color:inherit; text-decoration:none}
+.item h2 a.anchor:hover{color:var(--accent)}
 .src{margin-top:.6rem; font-size:.88rem; color:var(--ink-2)}
 .src a{color:var(--accent)}
 .note{margin-top:2rem; font-size:.85rem; color:var(--ink-2)}
@@ -211,44 +213,44 @@ footer .wrap.fbase{padding-block:1rem 2.5rem; border-top:1px solid var(--glass-l
       <h1>Exploited PAN-OS SAML flaw, an F5 APM zero-day and another Cisco email gateway attack</h1>
       <p class="meta"><time datetime="2026-12-10">December 10, 2026</time> · Loopback engineering team</p>
       <p class="lede">Palo Alto Networks reports exploit attempts against a PAN-OS SAML signature flaw, F5 and Cisco both have actively exploited bugs added to CISA KEV, attackers jump on the NemesIIS .NET flaw, and Arista, WatchGuard and Ivanti ship large fix batches.</p>
-<section class="item" id="item-1">
+<section class="item" id="palo-alto-networks-sees-exploit-attempts"><span id="item-1"></span>
   <span class="tag">Security advisory</span>
-  <h2>Palo Alto Networks sees exploit attempts against a PAN-OS SAML signature flaw</h2>
+  <h2><a class="anchor" href="#palo-alto-networks-sees-exploit-attempts">Palo Alto Networks sees exploit attempts against a PAN-OS SAML signature flaw</a></h2>
   <p>On December 9 Palo Alto Networks disclosed CVE-2026-0342, a failure to properly verify SAML signatures in PAN-OS that needs no account to abuse. It affects PA-Series and VM-Series firewalls and Panorama when a SAML authentication profile is in use for GlobalProtect, management, Captive Portal or authentication policy, and can crash the firewall into maintenance mode or make it send requests to internal services. The vendor has seen exploit attempts against unpatched devices; some hotfixes are out now, such as 12.2.4-h5, 11.2.16-h4 and 10.2.18-h16, while others are due December 16. Cloud NGFW is not affected.</p>
   <div class="take"><b>What it means for your network</b><p>Find every SAML profile on your firewalls and Panorama, then check whether the hotfix for your exact release train is available or still pending. Where it is not yet out, move those services to a non-SAML profile or enable Threat Prevention IDs 510056, 510059 and 510060 with SSL decryption in place, and keep management and Captive Portal reachable only from trusted internal ranges.</p></div>
   <p class="src">Source: <a href="https://cybersecuritynews.com/pan-os-exploit-crash-firewalls/" rel="noopener" target="_blank">Cyber Security News</a></p>
 </section>
-<section class="item" id="item-2">
+<section class="item" id="f5-big-ip-apm-flaw-with"><span id="item-2"></span>
   <span class="tag">Security advisory</span>
-  <h2>F5 BIG-IP APM flaw with VDI profiles is exploited and lands in CISA KEV</h2>
+  <h2><a class="anchor" href="#f5-big-ip-apm-flaw-with">F5 BIG-IP APM flaw with VDI profiles is exploited and lands in CISA KEV</a></h2>
   <p>F5 warns that CVE-2026-145717, a remote code execution bug in the Traffic Management Microkernel of BIG-IP APM, is being exploited in the wild. Only systems with a VDI profile configured are exposed, on 17.1.x, 17.5.x and 21.1.0, and F5 has published engineering hotfixes for those branches. CISA added it to the KEV catalog on December 9 and gave federal agencies until December 12 to act.</p>
   <div class="take"><b>What it means for your network</b><p>Check whether any APM virtual server has a VDI profile attached; if so, install the engineering hotfix for your branch now rather than waiting for the next maintenance release. Because this was exploited before many teams could patch, compare startup and configuration files against a known-good baseline and review management activity on the device.</p></div>
   <p class="src">Source: <a href="https://securityonline.info/cisa-kev-catalog-additions-net-f5-bigip-cisco/" rel="noopener" target="_blank">SecurityOnline</a></p>
 </section>
-<section class="item" id="item-3">
+<section class="item" id="third-exploited-cisco-secure-email-gateway"><span id="item-3"></span>
   <span class="tag">Security advisory</span>
-  <h2>Third exploited Cisco Secure Email Gateway flaw since September gives attackers root</h2>
+  <h2><a class="anchor" href="#third-exploited-cisco-secure-email-gateway">Third exploited Cisco Secure Email Gateway flaw since September gives attackers root</a></h2>
   <p>Cisco says CVE-2026-131530, a code injection bug in the AsyncOS Anti-Spam engine, is under active attack. A crafted email passing through a Secure Email Gateway running AsyncOS 13.0 through 16.5 is enough to gain root, whatever the configuration, and clustered appliances share SSH keys so one compromised node can expose the rest. The fix is Anti-Spam engine 3.13.3-118 or later, delivered as an engine update without a software upgrade or restart. CISA added it to KEV on December 9.</p>
   <div class="take"><b>What it means for your network</b><p>Confirm the engine version on every cluster member instead of assuming automatic updates ran, and force a manual update if needed. Then search the system logs for suspected compromise indicators, check firewall logs for unexpected uploads from the appliances, and keep their management interfaces off the internet.</p></div>
   <p class="src">Source: <a href="https://securityonline.info/cisco-secure-email-gateway-cve-2026-131530-exploited/" rel="noopener" target="_blank">SecurityOnline</a></p>
 </section>
-<section class="item" id="item-4">
+<section class="item" id="attackers-exploit-the-nemesiis-net-framework"><span id="item-4"></span>
   <span class="tag">Threat activity</span>
-  <h2>Attackers exploit the NemesIIS .NET Framework flaw within hours of Patch Tuesday</h2>
+  <h2><a class="anchor" href="#attackers-exploit-the-nemesiis-net-framework">Attackers exploit the NemesIIS .NET Framework flaw within hours of Patch Tuesday</a></h2>
   <p>WatchTowr and GreyNoise report in-the-wild exploitation of CVE-2026-142748, an unauthenticated code injection bug in the ASP.NET runtime compilation pipeline of .NET Framework, shortly after Microsoft published its December fixes. It can be reproduced on a default IIS install with ASP.NET enabled and also hits Exchange and SharePoint hosts; ASP.NET Core and .NET 5 and later are not affected. Microsoft has published interim Azure WAF rules for anyone who cannot patch and restart right away.</p>
   <div class="take"><b>What it means for your network</b><p>Treat internet-facing IIS, Exchange and SharePoint servers in the DMZ as priority patches, and remember the fix only takes effect after a restart. If you front these servers with a WAF or reverse proxy, check whether your vendor has shipped a signature for this flaw and enable it while the patching catches up.</p></div>
   <p class="src">Source: <a href="https://www.securityweek.com/microsoft-nemesiis-vulnerability-exploited-within-hours-of-disclosure/" rel="noopener" target="_blank">SecurityWeek</a></p>
 </section>
-<section class="item" id="item-5">
+<section class="item" id="arista-watchguard-and-ivanti-vtm-ship"><span id="item-5"></span>
   <span class="tag">Security advisory</span>
-  <h2>Arista, WatchGuard and Ivanti vTM ship large batches of network fixes</h2>
+  <h2><a class="anchor" href="#arista-watchguard-and-ivanti-vtm-ship">Arista, WatchGuard and Ivanti vTM ship large batches of network fixes</a></h2>
   <p>Arista&#x27;s promised bulk release landed with eight advisories covering 15 vulnerabilities, including critical flaws in on-premises CloudVision Portal, CloudVision Sensor and DANZ Monitoring Fabric. WatchGuard published 46 advisories for 43 Fireware OS issues, six of them critical, plus three critical bugs in System Manager. Ivanti fixed a critical missing-authentication flaw and a high-severity command injection in Virtual Traffic Manager that can give full administrative access. None appeared to be exploited at the time of disclosure.</p>
   <div class="take"><b>What it means for your network</b><p>Start with the management planes: CloudVision, WatchGuard System Manager and the vTM admin interface each control many devices or services, so patch them first and restrict who can reach them. Fireware OS updates on edge firewalls can follow in the next window, since no exploitation has been reported yet.</p></div>
   <p class="src">Source: <a href="https://www.securityweek.com/enterprise-patch-tuesday-adobe-fortra-ivanti-nvidia-fix-vulnerabilities/" rel="noopener" target="_blank">SecurityWeek</a></p>
 </section>
-<section class="item" id="item-6">
+<section class="item" id="short-cogent-and-lumen-backbone-outages"><span id="item-6"></span>
   <span class="tag">Outage</span>
-  <h2>Short Cogent and Lumen backbone outages as weekly outage counts climb 21%</h2>
+  <h2><a class="anchor" href="#short-cogent-and-lumen-backbone-outages">Short Cogent and Lumen backbone outages as weekly outage counts climb 21%</a></h2>
   <p>Network World&#x27;s weekly tracker counted 267 network outage events worldwide for November 30 to December 6, up 21% from the week before, with public cloud network outages up 65% to 122. On December 1 a 27-minute Cogent outage started on nodes in Los Angeles, Dallas and Chicago before spreading to other US nodes and Singapore. On December 2 a shorter Lumen disruption centered on Dallas nodes affected customers in many countries. No cause was given for either.</p>
   <div class="take"><b>What it means for your network</b><p>Short transit outages like these are where single-homed sites and slow BGP failover show up. Check that your secondary upstream actually takes traffic within your target time, and that you are monitoring path changes to your key SaaS and cloud endpoints, not just link state.</p></div>
   <p class="src">Source: <a href="https://www.networkworld.com/article/4113326/2026-network-outage-report-and-internet-health-check.html" rel="noopener" target="_blank">Network World</a></p>
