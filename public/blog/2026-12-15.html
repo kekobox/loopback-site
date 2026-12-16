@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>NemesIIS webshells on 65 US government bodies, a hijacked DEUTZ updater that harvested VPN profiles, and an 11-hour Azure Storage outage | Loopback Network Briefing</title>
+<title>NemesIIS webshells on 65 US government bodies, a hijacked DEUTZ updater that harvested VPN profiles, and an 11-hour Azure Storage outage | Loopback</title>
 <meta name="description" content="An automated NemesIIS campaign planted webshells across US federal, state and local servers, Microsoft details a supply chain attack through the DEUTZ SerDia updater that went after VPN and SSH credentials, and a host agent failure took Azure Storage down for about 11 hours across several regions.">
 <link rel="canonical" href="https://loopbackengineering.com/blog/2026-12-15">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Loopback LLC">
 <meta property="og:url" content="https://loopbackengineering.com/blog/2026-12-15">
-<meta property="og:title" content="NemesIIS webshells on 65 US government bodies, a hijacked DEUTZ updater that harvested VPN profiles, and an 11-hour Azure Storage outage | Loopback Network Briefing">
+<meta property="og:title" content="NemesIIS webshells on 65 US government bodies, a hijacked DEUTZ updater that harvested VPN profiles, and an 11-hour Azure Storage outage | Loopback">
 <meta property="og:description" content="An automated NemesIIS campaign planted webshells across US federal, state and local servers, Microsoft details a supply chain attack through the DEUTZ SerDia updater that went after VPN and SSH credentials, and a host agent failure took Azure Storage down for about 11 hours across several regions.">
 <meta property="og:image" content="https://loopbackengineering.com/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -175,6 +175,8 @@ footer .wrap.fbase{padding-block:1rem 2.5rem; border-top:1px solid var(--glass-l
 .tag{display:inline-block; font-family:var(--f-mono); font-size:.7rem; letter-spacing:.06em; text-transform:uppercase; padding:.15rem .55rem; border-radius:999px; border:1px solid var(--glass-line); color:var(--cyan); margin-bottom:.55rem}
 .take{margin-top:.75rem; padding:.75rem 1rem; border-left:3px solid var(--accent); background:var(--glass); border-radius:0 12px 12px 0}
 .take b{font-family:var(--f-mono); font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); display:block; margin-bottom:.2rem}
+.item h2 a.anchor{color:inherit; text-decoration:none}
+.item h2 a.anchor:hover{color:var(--accent)}
 .src{margin-top:.6rem; font-size:.88rem; color:var(--ink-2)}
 .src a{color:var(--accent)}
 .note{margin-top:2rem; font-size:.85rem; color:var(--ink-2)}
@@ -211,37 +213,37 @@ footer .wrap.fbase{padding-block:1rem 2.5rem; border-top:1px solid var(--glass-l
       <h1>NemesIIS webshells on 65 US government bodies, a hijacked DEUTZ updater that harvested VPN profiles, and an 11-hour Azure Storage outage</h1>
       <p class="meta"><time datetime="2026-12-15">December 15, 2026</time> · Loopback engineering team</p>
       <p class="lede">An automated NemesIIS campaign planted webshells across US federal, state and local servers, Microsoft details a supply chain attack through the DEUTZ SerDia updater that went after VPN and SSH credentials, and a host agent failure took Azure Storage down for about 11 hours across several regions.</p>
-<section class="item" id="item-1">
+<section class="item" id="automated-nemesiis-attacks-put-webshells-on"><span id="item-1"></span>
   <span class="tag">Threat activity</span>
-  <h2>Automated NemesIIS attacks put webshells on servers at 65 US government bodies</h2>
+  <h2><a class="anchor" href="#automated-nemesiis-attacks-put-webshells-on">Automated NemesIIS attacks put webshells on servers at 65 US government bodies</a></h2>
   <p>Infrawatch reports that an attacker, likely Chinese-speaking, used the Artex agentic framework to exploit CVE-2026-142748 and plant webshells on about 80 sites run by 65 government entities, from federal agencies and courts to municipalities. It counted 81 servers compromised on December 9 and 10, with full system control on 31, and says the tool cycled through 23 variants of public exploit code to get past firewalls and load balancers. Censys still saw 554,431 ASP.NET services on unpatched builds on December 11.</p>
   <div class="take"><b>What it means for your network</b><p>List every IIS or ASP.NET service reachable from the internet, including ones published through a load balancer or reverse proxy, and block the exploit at the edge until each server is patched and restarted. Patching does not evict an attacker who is already in, so hunt for webshells on those hosts and plan to replace any machine keys they hold.</p></div>
   <p class="src">Source: <a href="https://www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks/" rel="noopener" target="_blank">SecurityWeek</a></p>
 </section>
-<section class="item" id="item-2">
+<section class="item" id="hijacked-deutz-serdia-updater-pushed-a"><span id="item-2"></span>
   <span class="tag">Threat activity</span>
-  <h2>Hijacked DEUTZ SerDia updater pushed a stealer that went after VPN configs and SSH keys</h2>
+  <h2><a class="anchor" href="#hijacked-deutz-serdia-updater-pushed-a">Hijacked DEUTZ SerDia updater pushed a stealer that went after VPN configs and SSH keys</a></h2>
   <p>Microsoft says attackers breached the update server behind DEUTZ&#x27;s SerDia engine diagnostic software, and from December 2 the legitimate updater started installing their scripts on more than a thousand devices across hundreds of companies. The collector looked for GlobalProtect, AnyConnect, FortiClient, OpenVPN and Windows RAS profiles, SSH private keys, RDP and other remote access settings, and cloud and Git credentials. Microsoft thinks an agentic offensive framework, possibly derived from ARTEX, drove the operation, but names no actor.</p>
   <div class="take"><b>What it means for your network</b><p>If workshop or service laptops run SerDia, block its updater, search proxy logs for POST requests to /zz9911b/c.php, and treat VPN profiles, SSH keys and remote access credentials on exposed machines as compromised. Rotate them from a clean admin device and revoke active VPN sessions for the affected users.</p></div>
   <p class="src">Source: <a href="https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/" rel="noopener" target="_blank">Microsoft Security Blog</a></p>
 </section>
-<section class="item" id="item-3">
+<section class="item" id="host-agent-failures-knock-out-azure"><span id="item-3"></span>
   <span class="tag">Outage</span>
-  <h2>Host agent failures knock out Azure Storage for about 11 hours across several regions</h2>
+  <h2><a class="anchor" href="#host-agent-failures-knock-out-azure">Host agent failures knock out Azure Storage for about 11 hours across several regions</a></h2>
   <p>From roughly 17:20 UTC on December 13 to 04:30 UTC on December 14, the RDAgent host agent behind Azure Storage crashed or failed to start, taking down more than a dozen services including SQL Database, Cosmos DB, Key Vault and Service Bus. Secondary regions for geo-redundant storage were hit too, and customers such as MongoDB Atlas on Azure and Snowflake felt it. Microsoft points to signs of memory corruption in the agent, says it has found no sign of an attack, has paused deployments, and promises a preliminary review within 72 hours of full mitigation.</p>
   <div class="take"><b>What it means for your network</b><p>Geo-redundant storage did not help here, so check which network functions quietly depend on one cloud&#x27;s storage or Key Vault: certificates on cloud firewalls and gateways, VPN authentication backends, and management tools. Keep break-glass credentials outside the platform and subscribe to Azure Service Health alerts for the regions you use.</p></div>
   <p class="src">Source: <a href="https://www.networkworld.com/article/4260337/azure-outage-hits-mongodb-snowflake-and-others-as-cloud-redundancy-falls-short.html" rel="noopener" target="_blank">Network World</a></p>
 </section>
-<section class="item" id="item-4">
+<section class="item" id="caspian-raven-used-fortigate-ssl-vpn"><span id="item-4"></span>
   <span class="tag">Threat activity</span>
-  <h2>Caspian Raven used FortiGate SSL-VPN gateways and OWA as ways into 36 organizations</h2>
+  <h2><a class="anchor" href="#caspian-raven-used-fortigate-ssl-vpn">Caspian Raven used FortiGate SSL-VPN gateways and OWA as ways into 36 organizations</a></h2>
   <p>Check Point Research tracks a Russian state-aligned campaign it calls Caspian Raven that went after 36 energy, defense, government and aviation organizations between April and early November 2026. The group targeted internet-facing FortiGate firewalls and SSL-VPN gateways for initial access, password-sprayed Outlook Web Access, and relied on reverse SSH tunnels, Cloudflare Tunnel and Plink in its tooling. Data theft was confirmed in two cases in Kazakhstan.</p>
   <div class="take"><b>What it means for your network</b><p>Review SSL-VPN and OWA logs for spraying patterns such as many accounts failing from a few addresses, and make sure MFA covers every VPN portal. On the firewall, alert on outbound SSH and cloudflared traffic from servers that have no business opening tunnels.</p></div>
   <p class="src">Source: <a href="https://thehackernews.com/2026/12/russia-linked-caspian-raven-hackers.html" rel="noopener" target="_blank">The Hacker News</a></p>
 </section>
-<section class="item" id="item-5">
+<section class="item" id="us-social-security-administration-cuts-its"><span id="item-5"></span>
   <span class="tag">Threat activity</span>
-  <h2>US Social Security Administration cuts its links to state unemployment systems after attacks</h2>
+  <h2><a class="anchor" href="#us-social-security-administration-cuts-its">US Social Security Administration cuts its links to state unemployment systems after attacks</a></h2>
   <p>The SSA has disconnected its systems from state unemployment insurance programs to protect its data from the attacks that have hit state government systems since December 4, with more than a dozen states reporting affected portals. The agency says it is looking at restoring access for states that were not hit or have been confirmed secure, but gave no timeline. As of Saturday, unemployment systems were still offline in Kansas, Maryland, Missouri and Texas.</p>
   <div class="take"><b>What it means for your network</b><p>Partners can and will cut a shared connection when they see risk, so keep an up-to-date list of the site-to-site tunnels, private links and API connections you depend on and who owns each. Make sure each one can be shut on its own, and decide now what evidence you would give a partner to get reconnected.</p></div>
   <p class="src">Source: <a href="https://www.securityweek.com/social-security-administration-cuts-off-some-computer-connections-from-states-amid-cyberattacks/" rel="noopener" target="_blank">SecurityWeek</a></p>

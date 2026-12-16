@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Exploited FortiManager flaw, Cisco ASA and FTD fixes due December 16, and Cloudflare pulls 1.1.1.1 from Belgium | Loopback Network Briefing</title>
+<title>Exploited FortiManager flaw, Cisco ASA and FTD fixes due December 16, and Cloudflare pulls 1.1.1.1 from Belgium | Loopback</title>
 <meta name="description" content="Fortinet confirms attacks on a critical FortiManager authentication flaw, Cisco pre-announces firewall advisories for December 16, Cloudflare will switch off its public resolver in Belgium on January 2, and the Internet Society weighs in on the US ban on carrier RETN.">
 <link rel="canonical" href="https://loopbackengineering.com/blog/2026-12-11">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Loopback LLC">
 <meta property="og:url" content="https://loopbackengineering.com/blog/2026-12-11">
-<meta property="og:title" content="Exploited FortiManager flaw, Cisco ASA and FTD fixes due December 16, and Cloudflare pulls 1.1.1.1 from Belgium | Loopback Network Briefing">
+<meta property="og:title" content="Exploited FortiManager flaw, Cisco ASA and FTD fixes due December 16, and Cloudflare pulls 1.1.1.1 from Belgium | Loopback">
 <meta property="og:description" content="Fortinet confirms attacks on a critical FortiManager authentication flaw, Cisco pre-announces firewall advisories for December 16, Cloudflare will switch off its public resolver in Belgium on January 2, and the Internet Society weighs in on the US ban on carrier RETN.">
 <meta property="og:image" content="https://loopbackengineering.com/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -175,6 +175,8 @@ footer .wrap.fbase{padding-block:1rem 2.5rem; border-top:1px solid var(--glass-l
 .tag{display:inline-block; font-family:var(--f-mono); font-size:.7rem; letter-spacing:.06em; text-transform:uppercase; padding:.15rem .55rem; border-radius:999px; border:1px solid var(--glass-line); color:var(--cyan); margin-bottom:.55rem}
 .take{margin-top:.75rem; padding:.75rem 1rem; border-left:3px solid var(--accent); background:var(--glass); border-radius:0 12px 12px 0}
 .take b{font-family:var(--f-mono); font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); display:block; margin-bottom:.2rem}
+.item h2 a.anchor{color:inherit; text-decoration:none}
+.item h2 a.anchor:hover{color:var(--accent)}
 .src{margin-top:.6rem; font-size:.88rem; color:var(--ink-2)}
 .src a{color:var(--accent)}
 .note{margin-top:2rem; font-size:.85rem; color:var(--ink-2)}
@@ -211,44 +213,44 @@ footer .wrap.fbase{padding-block:1rem 2.5rem; border-top:1px solid var(--glass-l
       <h1>Exploited FortiManager flaw, Cisco ASA and FTD fixes due December 16, and Cloudflare pulls 1.1.1.1 from Belgium</h1>
       <p class="meta"><time datetime="2026-12-11">December 11, 2026</time> · Loopback engineering team</p>
       <p class="lede">Fortinet confirms attacks on a critical FortiManager authentication flaw, Cisco pre-announces firewall advisories for December 16, Cloudflare will switch off its public resolver in Belgium on January 2, and the Internet Society weighs in on the US ban on carrier RETN.</p>
-<section class="item" id="item-1">
+<section class="item" id="fortinet-confirms-in-the-wild-attacks"><span id="item-1"></span>
   <span class="tag">Security advisory</span>
-  <h2>Fortinet confirms in-the-wild attacks on a critical FortiManager authentication flaw</h2>
+  <h2><a class="anchor" href="#fortinet-confirms-in-the-wild-attacks">Fortinet confirms in-the-wild attacks on a critical FortiManager authentication flaw</a></h2>
   <p>Fortinet says CVE-2026-147577, an improper authentication bug rated CVSS 9.6, has been exploited against FortiManager. An attacker with no credentials can send crafted HTTP or HTTPS requests to run code on FortiManager, FortiAnalyzer and their cloud versions before 8.0.3 and 7.6.9, and Fortinet has published indicators of compromise. The same batch also fixes critical flaws in FortiManager and FortiAnalyzer (CVE-2026-149137), FortiWeb (CVE-2026-142383) and FortiAuthenticator (CVE-2026-149138).</p>
   <div class="take"><b>What it means for your network</b><p>Move FortiManager and FortiAnalyzer to 8.0.3 or 7.6.9 or later, and until then allow the web interface only from administrator addresses or turn HTTP/HTTPS off on exposed interfaces. A compromised manager can push changes to every firewall it controls, so check it against Fortinet&#x27;s indicators and review recent policy pushes and admin accounts.</p></div>
   <p class="src">Source: <a href="https://www.securityweek.com/fortinet-warns-of-exploited-fortimanager-vulnerability/" rel="noopener" target="_blank">SecurityWeek</a></p>
 </section>
-<section class="item" id="item-2">
+<section class="item" id="cisco-will-publish-asa-and-ftd"><span id="item-2"></span>
   <span class="tag">Security advisory</span>
-  <h2>Cisco will publish ASA and FTD security advisories on December 16</h2>
+  <h2><a class="anchor" href="#cisco-will-publish-asa-and-ftd">Cisco will publish ASA and FTD security advisories on December 16</a></h2>
   <p>Cisco PSIRT posted an advance notice on December 10 saying it will release advisories for Secure Firewall ASA and Secure Firewall Threat Defense software on December 16. The notice does not name CVEs, severities or the number of advisories, but it says no workarounds exist and that fixed releases will be listed when the advisories go out.</p>
   <div class="take"><b>What it means for your network</b><p>Book a change window for the week of December 16 now and make sure you know the exact ASA and FTD versions on every appliance, including the standby units in HA pairs. With no workarounds on offer, the fastest response will be the team that already has images staged and a tested rollback plan.</p></div>
   <p class="src">Source: <a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-notice-j8koP0jH" rel="noopener" target="_blank">Cisco</a></p>
 </section>
-<section class="item" id="item-3">
+<section class="item" id="cloudflare-will-stop-answering-1-1"><span id="item-3"></span>
   <span class="tag">Networking</span>
-  <h2>Cloudflare will stop answering 1.1.1.1 queries in Belgium from January 2</h2>
+  <h2><a class="anchor" href="#cloudflare-will-stop-answering-1-1">Cloudflare will stop answering 1.1.1.1 queries in Belgium from January 2</a></h2>
   <p>Cloudflare plans to withdraw its public DNS resolver for users geolocated in Belgium on January 2, 2027, rather than comply with a March 2025 Brussels Commercial Court order to block unlicensed sports streams. The order came at the request of DAZN and The 12th Player and carries fines of 100,000 euros per day; Cloudflare is appealing, but not in time. Google Public DNS stays available because Google complied, while Cisco has pulled OpenDNS from Belgium once before.</p>
   <div class="take"><b>What it means for your network</b><p>If any Belgian sites, branch routers, firewalls or DHCP scopes point at 1.1.1.1 or 1.0.0.1, change them to your own resolvers or an ISP resolver before January 2. Also check for users outside Belgium who might be geolocated there, since the cutoff follows geolocation, and look for hard-coded resolvers in appliance configs.</p></div>
   <p class="src">Source: <a href="https://www.theregister.com/networks/2026/12/10/cloudflare-to-ditch-belgian-dns-service-rather-than-play-copyright-cop/5315913" rel="noopener" target="_blank">The Register</a></p>
 </section>
-<section class="item" id="item-4">
+<section class="item" id="internet-society-warns-the-us-ban"><span id="item-4"></span>
   <span class="tag">Policy</span>
-  <h2>Internet Society warns the US ban on RETN could cut off networks that rely on it</h2>
+  <h2><a class="anchor" href="#internet-society-warns-the-us-ban">Internet Society warns the US ban on RETN could cut off networks that rely on it</a></h2>
   <p>The Internet Society said on Thursday that the Bureau of Industry and Security&#x27;s order barring RETN from serving the US, or US persons abroad, sets a harmful precedent for the global internet. Under the order, carriers operating in the US may not carry RETN traffic, peer with it or route its traffic over BGP, and the compliance deadline falls over the holidays. Operators quoted in the report say networks that are single-homed behind RETN could lose reach to US-owned networks and CDNs.</p>
   <div class="take"><b>What it means for your network</b><p>Check whether any of your transit providers, or the providers behind your remote sites and partners, buy upstream from RETN. If a site or service depends on a single path through it, arrange a second upstream before the cutoff and watch for path changes toward US cloud and CDN prefixes.</p></div>
   <p class="src">Source: <a href="https://www.theregister.com/networks/2026/12/11/internet-society-warns-us-ban-on-carrier-retn-threatens-the-open-internet/5315987" rel="noopener" target="_blank">The Register</a></p>
 </section>
-<section class="item" id="item-5">
+<section class="item" id="cisco-finalizes-node-js-and-brotli"><span id="item-5"></span>
   <span class="tag">Security advisory</span>
-  <h2>Cisco finalizes Node.js and Brotli advisory with Nexus Guest Shell fixes</h2>
+  <h2><a class="anchor" href="#cisco-finalizes-node-js-and-brotli">Cisco finalizes Node.js and Brotli advisory with Nexus Guest Shell fixes</a></h2>
   <p>Cisco marked its advisory on four Node.js and Brotli flaws as final on December 9, including CVE-2026-111497, an out-of-bounds write in the Brotli decoder that could allow code execution. Nexus 3000 and 9000 switches in standalone NX-OS mode are fixed through Guestshell 4.9 or NX-OS 10.3.11, 10.4.9, 10.5.7, 10.6.5 or 10.7.1, and other affected products include Duo Network Gateway and Optical Network Controller. Proof-of-concept code exists but Cisco knows of no malicious use, and IOS XE, IOS XR, ASA, FTD, ISE and Catalyst SD-WAN are not affected.</p>
   <div class="take"><b>What it means for your network</b><p>On Nexus switches, check whether Guest Shell is enabled; if nobody uses it, disabling it removes the exposure, otherwise plan the Guestshell or NX-OS upgrade for your train. Virtualized Infrastructure Manager will not get a fix, so any remaining deployments should be isolated or retired.</p></div>
   <p class="src">Source: <a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-oct2026-node-js-Jj3SQ19u" rel="noopener" target="_blank">Cisco</a></p>
 </section>
-<section class="item" id="item-6">
+<section class="item" id="ai-buildouts-nearly-double-ethernet-adapter"><span id="item-6"></span>
   <span class="tag">Data center</span>
-  <h2>AI buildouts nearly double Ethernet adapter revenue as 800G NICs gain ground</h2>
+  <h2><a class="anchor" href="#ai-buildouts-nearly-double-ethernet-adapter">AI buildouts nearly double Ethernet adapter revenue as 800G NICs gain ground</a></h2>
   <p>Dell&#x27;Oro Group reports that Ethernet controller and adapter revenue nearly doubled year over year in the third quarter of 2026 to more than 6 billion dollars. Adapters for back-end AI networks grew more than 100 percent and front-end adapters nearly 80 percent, with smart NICs rising on demand for CPU offload. The firm says buyers of back-end AI fabrics are moving from 400 Gbps to 800 Gbps NICs as GPU and XPU racks ship with more NICs per accelerator.</p>
   <div class="take"><b>What it means for your network</b><p>If you are planning GPU capacity for 2027, design leaf and spine ports, optics and cabling around 800G server links rather than 400G. Smart NICs on front-end servers also change where policy and telemetry live, so involve the network team in that choice early.</p></div>
   <p class="src">Source: <a href="https://finance.yahoo.com/technology/articles/ai-network-buildouts-drive-ethernet-130000234.html" rel="noopener" target="_blank">Dell&#x27;Oro Group via PR Newswire</a></p>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Exploited F5 AI Guardrails flaw, a modem zero-day behind Ziggo&#x27;s business outage, and OpenDNS leaves Belgium | Loopback Network Briefing</title>
+<title>Exploited F5 AI Guardrails flaw, a modem zero-day behind Ziggo&#x27;s business outage, and OpenDNS leaves Belgium | Loopback</title>
 <meta name="description" content="F5 confirms attacks on an SSRF flaw in its AI Guardrails product, VodafoneZiggo says a modem zero-day caused its August business outage, Cisco will switch off OpenDNS in Belgium on December 17, Dragos details the TURNTAG malware hitting exposed PLCs, and IEEE approves 802.3dj.">
 <link rel="canonical" href="https://loopbackengineering.com/blog/2026-12-14">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Loopback LLC">
 <meta property="og:url" content="https://loopbackengineering.com/blog/2026-12-14">
-<meta property="og:title" content="Exploited F5 AI Guardrails flaw, a modem zero-day behind Ziggo&#x27;s business outage, and OpenDNS leaves Belgium | Loopback Network Briefing">
+<meta property="og:title" content="Exploited F5 AI Guardrails flaw, a modem zero-day behind Ziggo&#x27;s business outage, and OpenDNS leaves Belgium | Loopback">
 <meta property="og:description" content="F5 confirms attacks on an SSRF flaw in its AI Guardrails product, VodafoneZiggo says a modem zero-day caused its August business outage, Cisco will switch off OpenDNS in Belgium on December 17, Dragos details the TURNTAG malware hitting exposed PLCs, and IEEE approves 802.3dj.">
 <meta property="og:image" content="https://loopbackengineering.com/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -175,6 +175,8 @@ footer .wrap.fbase{padding-block:1rem 2.5rem; border-top:1px solid var(--glass-l
 .tag{display:inline-block; font-family:var(--f-mono); font-size:.7rem; letter-spacing:.06em; text-transform:uppercase; padding:.15rem .55rem; border-radius:999px; border:1px solid var(--glass-line); color:var(--cyan); margin-bottom:.55rem}
 .take{margin-top:.75rem; padding:.75rem 1rem; border-left:3px solid var(--accent); background:var(--glass); border-radius:0 12px 12px 0}
 .take b{font-family:var(--f-mono); font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); display:block; margin-bottom:.2rem}
+.item h2 a.anchor{color:inherit; text-decoration:none}
+.item h2 a.anchor:hover{color:var(--accent)}
 .src{margin-top:.6rem; font-size:.88rem; color:var(--ink-2)}
 .src a{color:var(--accent)}
 .note{margin-top:2rem; font-size:.85rem; color:var(--ink-2)}
@@ -211,37 +213,37 @@ footer .wrap.fbase{padding-block:1rem 2.5rem; border-top:1px solid var(--glass-l
       <h1>Exploited F5 AI Guardrails flaw, a modem zero-day behind Ziggo&#x27;s business outage, and OpenDNS leaves Belgium</h1>
       <p class="meta"><time datetime="2026-12-14">December 14, 2026</time> · Loopback engineering team</p>
       <p class="lede">F5 confirms attacks on an SSRF flaw in its AI Guardrails product, VodafoneZiggo says a modem zero-day caused its August business outage, Cisco will switch off OpenDNS in Belgium on December 17, Dragos details the TURNTAG malware hitting exposed PLCs, and IEEE approves 802.3dj.</p>
-<section class="item" id="item-1">
+<section class="item" id="f5-ai-guardrails-ssrf-flaw-was"><span id="item-1"></span>
   <span class="tag">Security advisory</span>
-  <h2>F5 AI Guardrails SSRF flaw was exploited before a fix, alongside the BIG-IP APM zero-day</h2>
+  <h2><a class="anchor" href="#f5-ai-guardrails-ssrf-flaw-was">F5 AI Guardrails SSRF flaw was exploited before a fix, alongside the BIG-IP APM zero-day</a></h2>
   <p>F5 says CVE-2026-144435 in AI Guardrails and AI Red Team was used in attacks before it was patched. An attacker who already holds high-level admin access can use it for a low-complexity server-side request forgery that reaches HTTP services on the internal network. CISA added it to KEV on December 9 together with the BIG-IP APM flaw CVE-2026-145717, giving federal agencies two weeks to act, and F5&#x27;s advice for both is to install the latest releases (advisory K000163962 for the AI product).</p>
   <div class="take"><b>What it means for your network</b><p>If you run F5&#x27;s AI Guardrails, upgrade now and review who holds admin rights, since the flaw needs an admin session to work. Limit what the appliance itself can reach on the inside with egress rules, so an SSRF from it cannot touch management interfaces or metadata services.</p></div>
   <p class="src">Source: <a href="https://bleepingcomputer.com/news/security/f5-patches-big-ip-apm-ai-security-flaws-exploited-as-zero-days" rel="noopener" target="_blank">BleepingComputer</a></p>
 </section>
-<section class="item" id="item-2">
+<section class="item" id="vodafoneziggo-says-its-late-august-business"><span id="item-2"></span>
   <span class="tag">Threat activity</span>
-  <h2>VodafoneZiggo says its late-August business modem outage was a zero-day attack</h2>
+  <h2><a class="anchor" href="#vodafoneziggo-says-its-late-august-business">VodafoneZiggo says its late-August business modem outage was a zero-day attack</a></h2>
   <p>In a letter to affected business customers, VodafoneZiggo says the large outage at the end of August was a cyberattack that used an unknown flaw in the modem software to render the devices unusable. It first looked like an ordinary technical fault, and the cause only emerged after a long forensic investigation. The operator has reported it to the police and the Dutch NCSC, sees no sign that customer data leaked, and has already replaced every vulnerable modem.</p>
   <div class="take"><b>What it means for your network</b><p>ISP-managed CPE is part of your attack surface even when you do not administer it, so treat the provider&#x27;s box as untrusted and keep your own firewall behind it. For critical sites, a second access line from a different provider, or at least an LTE/5G fallback, limits the damage when one provider&#x27;s whole modem fleet goes dark.</p></div>
   <p class="src">Source: <a href="https://www.dutchitchannel.nl/news/767314/grote-modemstoring-ziggo-zakelijk-blijkt-cyberaanval" rel="noopener" target="_blank">Dutch IT Channel</a></p>
 </section>
-<section class="item" id="item-3">
+<section class="item" id="cisco-will-stop-serving-opendns-in"><span id="item-3"></span>
   <span class="tag">Policy</span>
-  <h2>Cisco will stop serving OpenDNS in Belgium from December 17</h2>
+  <h2><a class="anchor" href="#cisco-will-stop-serving-opendns-in">Cisco will stop serving OpenDNS in Belgium from December 17</a></h2>
   <p>Cisco says OpenDNS will be unavailable to users in Belgium from December 17 because a Belgian court order, won by DAZN and its local partner The 12th Player, requires DNS resolvers to block certain domains. Cisco has appealed and the case is still running. Cloudflare announced a similar Belgian withdrawal of its public resolver days earlier over the same order.</p>
   <div class="take"><b>What it means for your network</b><p>Search firewall, DHCP and router configs at Belgian sites for the OpenDNS resolver addresses and move them to your own resolvers or your ISP&#x27;s before December 17. Do the same check for 1.1.1.1 while you are there, since Cloudflare is leaving too.</p></div>
   <p class="src">Source: <a href="https://www.theregister.com/networks/2026/12/14/cisco-says-belgian-copyright-law-is-offside-will-pull-opendns-on-dec-17/5316299" rel="noopener" target="_blank">The Register</a></p>
 </section>
-<section class="item" id="item-4">
+<section class="item" id="dragos-details-turntag-ics-malware-that"><span id="item-4"></span>
   <span class="tag">Threat activity</span>
-  <h2>Dragos details TURNTAG, ICS malware that hit about 2,000 internet-exposed Rockwell PLCs</h2>
+  <h2><a class="anchor" href="#dragos-details-turntag-ics-malware-that">Dragos details TURNTAG, ICS malware that hit about 2,000 internet-exposed Rockwell PLCs</a></h2>
   <p>Dragos attributes TURNTAG, which it counts as the tenth known ICS malware, to a group it tracks as STRUVITE. In late July it altered passwords, IP addresses and stored values on internet-reachable Rockwell controllers without any exploit or credentials: about 2,000 MicroLogix 1100 and 1400 units at more than 100 US water utilities in the first wave, then about 300 CompactLogix controllers. Dragos says impacts also reached other sectors in more than two dozen countries.</p>
   <div class="take"><b>What it means for your network</b><p>Scan your public address space for EtherNet/IP and other industrial protocols and make sure no controller answers from the internet. On the OT boundary, log and alert on CIP sessions between controllers and external addresses, and route any remote access through a VPN or jump host instead.</p></div>
   <p class="src">Source: <a href="https://www.dragos.com/blog/turntag-ics-malware-struvite" rel="noopener" target="_blank">Dragos</a></p>
 </section>
-<section class="item" id="item-5">
+<section class="item" id="ieee-approves-802-3dj-setting-200"><span id="item-5"></span>
   <span class="tag">Networking</span>
-  <h2>IEEE approves 802.3dj, setting 200 Gb/s lanes for 1.6 Tb/s Ethernet</h2>
+  <h2><a class="anchor" href="#ieee-approves-802-3dj-setting-200">IEEE approves 802.3dj, setting 200 Gb/s lanes for 1.6 Tb/s Ethernet</a></h2>
   <p>The IEEE SA Standards Board approved IEEE Std 802.3dj-2026 on December 9. It defines 1.6 Tb/s Ethernet over eight lanes of 200 Gb/s and applies the same 200 Gb/s lane signaling to 200, 400 and 800 Gb/s, covering electrical and optical connections.</p>
   <div class="take"><b>What it means for your network</b><p>With the standard final, 1.6T and 200G-per-lane optics can be specified against a published spec instead of pre-standard parts. If you are planning a data center spine refresh for 2027, ask vendors which of their current 800G and 1.6T optics and switches are compliant with the ratified version.</p></div>
   <p class="src">Source: <a href="https://cryptobriefing.com/ieee-ratifies-1-6-tb-ethernet-standard/" rel="noopener" target="_blank">Crypto Briefing</a></p>
