@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-16",
+  "title": "AI agent exploits NetScaler SVM, vCenter auth bypass joins KEV, and police disrupt Akira",
+  "summary": "A suspected AI pentest agent used the NetScaler SVM authentication bypass to steal configs, CISA gives agencies until December 18 to patch an exploited vCenter flaw, and an international operation takes down Akira ransomware infrastructure built on VPN and edge-device access.",
+  "items": [
+    {
+      "category": "Threat activity",
+      "headline": "Suspected AI agent exploits the NetScaler SVM authentication bypass and steals configs",
+      "summary": "Defused Cyber reports that what looks like a single AI pentest agent, rotating across three IP addresses, used the public proof of concept for CVE-2026-141110 (CVSS 9.4) against the NetScaler SVM management interface. It then spent about six hours on reconnaissance, configuration theft, egress tests, bind shells and tampering. Citrix fixed the flaw the week before, in SVM 14.1-73.64 and 13.1-64.43 and the matching ADC and Gateway builds.",
+      "take": "If you run NetScaler SVM, upgrade to 14.1-73.64 or 13.1-64.43 and confirm its management address is reachable only from an admin network, never from the internet. If the interface was exposed after the public proof of concept appeared, treat stored configs and credentials as leaked and check for unexpected listening ports or outbound connections from the SVM.",
+      "source_name": "The Hacker News",
+      "source_url": "https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html"
+    },
+    {
+      "category": "Security advisory",
+      "headline": "CISA adds an exploited vCenter authentication bypass to KEV with a December 18 deadline",
+      "summary": "CISA added CVE-2026-123903, an authentication bypass in the VMware Directory Service of vCenter Server rated CVSS 9.8, to its Known Exploited Vulnerabilities catalog on December 15, alongside an ONLYOFFICE Workspace code execution flaw. A remote attacker needs no login or user interaction, and federal agencies have until December 18 to patch. Fixed releases are 9.1.2, 9.0.2.0300 and 8.0 U3m.",
+      "take": "Move vCenter to 9.1.2, 9.0.2.0300 or 8.0 U3m now. In the meantime, make sure the vCenter management interfaces are reachable only from a dedicated management network or jump hosts, and review vCenter SSO logins and new admin accounts for anything you cannot explain.",
+      "source_name": "SecurityOnline",
+      "source_url": "https://securityonline.info/cisa-kev-catalog-vmware-vcenter-onlyoffice/"
+    },
+    {
+      "category": "Threat activity",
+      "headline": "Police in 13 countries disrupt Akira, a ransomware group that broke in through VPNs and edge devices",
+      "summary": "Operation Dystopia, coordinated by Europol and Eurojust with private partners, seized or disrupted more than 300 servers and domains, imaged more than 750 servers and sent over 600 notices to ISPs about possibly linked servers. A suspected bulletproof hosting provider for Akira was arrested in Romania on December 9. Akira typically got in through VPN accounts and unpatched edge devices, including Cisco and SonicWall firewalls, and its leak site was still online after the action.",
+      "take": "The takedown does not close the doors Akira used. Check that every remote access VPN requires MFA, remove stale VPN accounts, and confirm your Cisco, SonicWall and other edge firewalls are on fixed releases for the flaws ransomware groups have been exploiting.",
+      "source_name": "SecurityWeek",
+      "source_url": "https://www.securityweek.com/akira-ransomware-disrupted-bulletproof-hosting-provider-arrested/"
+    },
+    {
+      "category": "Threat activity",
+      "headline": "ESET finds a self-spreading worm exploiting the NemesIIS ASP.NET flaw",
+      "summary": "ESET analyzed NemesIIS Autohunt, a worm that finds, exploits and reports back on internet-facing IIS and ASP.NET servers vulnerable to CVE-2026-142748. It picks target countries, scans a random /16 on ports 80 and 443 with 512 threads, and drops a downloader for further malware. Huntress counted at least 3,395 affected servers in about 3,066 organizations as of December 12.",
+      "take": "Make sure every internet-facing IIS server has the December updates and has been restarted. On the perimeter, high-rate outbound connections from a web server to random addresses on ports 80 and 443 are a strong sign of infection, so alert on them and consider blocking new outbound web connections from servers that do not need them.",
+      "source_name": "The Hacker News",
+      "source_url": "https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html"
+    },
+    {
+      "category": "Policy",
+      "headline": "EU sanctions an IRGC cyber unit over attacks on supermarket refrigeration controllers",
+      "summary": "The Council of the EU sanctioned the Shahid Kaveh unit of Iran's IRGC and three individuals on December 14 over attacks that abused controller vulnerabilities to push refrigerator and freezer temperatures up to 50 degrees Celsius. The October attacks hit more than 700 European supermarkets, and a November wave with no confirmed attribution hit over 100 stores and several French blood banks. The Council cites stock losses and at least 15 fires.",
+      "take": "Building and refrigeration controllers are often installed by facilities contractors and forgotten by the network team. Find them on your address space, keep them off the internet, reach them only through VPN or a jump host, and put them in their own segment with tight rules toward the rest of the network.",
+      "source_name": "SecurityWeek",
+      "source_url": "https://www.securityweek.com/eu-sanctions-iranian-hackers-over-supermarket-refrigerator-attacks/"
+    }
+  ]
+}
