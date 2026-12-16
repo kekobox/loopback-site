@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-14",
+  "title": "Exploited F5 AI Guardrails flaw, a modem zero-day behind Ziggo's business outage, and OpenDNS leaves Belgium",
+  "summary": "F5 confirms attacks on an SSRF flaw in its AI Guardrails product, VodafoneZiggo says a modem zero-day caused its August business outage, Cisco will switch off OpenDNS in Belgium on December 17, Dragos details the TURNTAG malware hitting exposed PLCs, and IEEE approves 802.3dj.",
+  "items": [
+    {
+      "category": "Security advisory",
+      "headline": "F5 AI Guardrails SSRF flaw was exploited before a fix, alongside the BIG-IP APM zero-day",
+      "summary": "F5 says CVE-2026-144435 in AI Guardrails and AI Red Team was used in attacks before it was patched. An attacker who already holds high-level admin access can use it for a low-complexity server-side request forgery that reaches HTTP services on the internal network. CISA added it to KEV on December 9 together with the BIG-IP APM flaw CVE-2026-145717, giving federal agencies two weeks to act, and F5's advice for both is to install the latest releases (advisory K000163962 for the AI product).",
+      "take": "If you run F5's AI Guardrails, upgrade now and review who holds admin rights, since the flaw needs an admin session to work. Limit what the appliance itself can reach on the inside with egress rules, so an SSRF from it cannot touch management interfaces or metadata services.",
+      "source_name": "BleepingComputer",
+      "source_url": "https://bleepingcomputer.com/news/security/f5-patches-big-ip-apm-ai-security-flaws-exploited-as-zero-days"
+    },
+    {
+      "category": "Threat activity",
+      "headline": "VodafoneZiggo says its late-August business modem outage was a zero-day attack",
+      "summary": "In a letter to affected business customers, VodafoneZiggo says the large outage at the end of August was a cyberattack that used an unknown flaw in the modem software to render the devices unusable. It first looked like an ordinary technical fault, and the cause only emerged after a long forensic investigation. The operator has reported it to the police and the Dutch NCSC, sees no sign that customer data leaked, and has already replaced every vulnerable modem.",
+      "take": "ISP-managed CPE is part of your attack surface even when you do not administer it, so treat the provider's box as untrusted and keep your own firewall behind it. For critical sites, a second access line from a different provider, or at least an LTE/5G fallback, limits the damage when one provider's whole modem fleet goes dark.",
+      "source_name": "Dutch IT Channel",
+      "source_url": "https://www.dutchitchannel.nl/news/767314/grote-modemstoring-ziggo-zakelijk-blijkt-cyberaanval"
+    },
+    {
+      "category": "Policy",
+      "headline": "Cisco will stop serving OpenDNS in Belgium from December 17",
+      "summary": "Cisco says OpenDNS will be unavailable to users in Belgium from December 17 because a Belgian court order, won by DAZN and its local partner The 12th Player, requires DNS resolvers to block certain domains. Cisco has appealed and the case is still running. Cloudflare announced a similar Belgian withdrawal of its public resolver days earlier over the same order.",
+      "take": "Search firewall, DHCP and router configs at Belgian sites for the OpenDNS resolver addresses and move them to your own resolvers or your ISP's before December 17. Do the same check for 1.1.1.1 while you are there, since Cloudflare is leaving too.",
+      "source_name": "The Register",
+      "source_url": "https://www.theregister.com/networks/2026/12/14/cisco-says-belgian-copyright-law-is-offside-will-pull-opendns-on-dec-17/5316299"
+    },
+    {
+      "category": "Threat activity",
+      "headline": "Dragos details TURNTAG, ICS malware that hit about 2,000 internet-exposed Rockwell PLCs",
+      "summary": "Dragos attributes TURNTAG, which it counts as the tenth known ICS malware, to a group it tracks as STRUVITE. In late July it altered passwords, IP addresses and stored values on internet-reachable Rockwell controllers without any exploit or credentials: about 2,000 MicroLogix 1100 and 1400 units at more than 100 US water utilities in the first wave, then about 300 CompactLogix controllers. Dragos says impacts also reached other sectors in more than two dozen countries.",
+      "take": "Scan your public address space for EtherNet/IP and other industrial protocols and make sure no controller answers from the internet. On the OT boundary, log and alert on CIP sessions between controllers and external addresses, and route any remote access through a VPN or jump host instead.",
+      "source_name": "Dragos",
+      "source_url": "https://www.dragos.com/blog/turntag-ics-malware-struvite"
+    },
+    {
+      "category": "Networking",
+      "headline": "IEEE approves 802.3dj, setting 200 Gb/s lanes for 1.6 Tb/s Ethernet",
+      "summary": "The IEEE SA Standards Board approved IEEE Std 802.3dj-2026 on December 9. It defines 1.6 Tb/s Ethernet over eight lanes of 200 Gb/s and applies the same 200 Gb/s lane signaling to 200, 400 and 800 Gb/s, covering electrical and optical connections.",
+      "take": "With the standard final, 1.6T and 200G-per-lane optics can be specified against a published spec instead of pre-standard parts. If you are planning a data center spine refresh for 2027, ask vendors which of their current 800G and 1.6T optics and switches are compliant with the ratified version.",
+      "source_name": "Crypto Briefing",
+      "source_url": "https://cryptobriefing.com/ieee-ratifies-1-6-tb-ethernet-standard/"
+    }
+  ]
+}

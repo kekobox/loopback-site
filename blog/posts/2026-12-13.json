@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-13",
+  "title": "A NetScaler bootkit that survives upgrades, 238 hijacked FortiGates and six NGINX fixes",
+  "summary": "Google details a NetScaler bootkit used by a suspected China-nexus espionage group, a leaky ransomware server exposes 238 backdoored FortiGate firewalls, NGINX ships six security fixes, and Intel shows how NIC drivers can let a VM break out to the host.",
+  "items": [
+    {
+      "category": "Threat activity",
+      "headline": "Google details PLUME CASTLE's NetScaler bootkit, which survives reboots and firmware upgrades",
+      "summary": "Google Threat Intelligence says PLUME CASTLE, a suspected PRC-nexus espionage cluster previously tracked as UNC6851, planted a bootkit called FLASHHILL on NetScaler VPX, SDX and MPX appliances at telecom, aerospace and other organizations in North America and Europe. The bootkit replaces the appliance boot loader, and a trojanized tar binary saves and restores it around firmware upgrades, so neither an upgrade nor clearing the full config removes it. The group also hid authentication-bypass policies in ns.conf and separately used a SharePoint zero-day, CVE-2026-56164, from May 2026 until Microsoft patched it in July.",
+      "take": "Search ns.conf, HA peers and config backups for content-switching or authentication policies keyed on the Sec-Fetch-VpnAuth or Sec-Fetch-Vpnmfa headers, and compare /flash/boot/loader against a known-good image. Google's guidance for an infected appliance is to rebuild from fresh patched media rather than clean it in place, then rotate nsroot, certificates and LDAP or RADIUS service credentials. A clean result from the NetScaler Console indicator scan does not by itself prove the box is clean.",
+      "source_name": "Google Cloud Threat Intelligence",
+      "source_url": "https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework"
+    },
+    {
+      "category": "Threat activity",
+      "headline": "Exposed ransomware staging server lists 238 compromised FortiGate firewalls in 27 countries",
+      "summary": "SOCRadar found a ransomware affiliate's working directory exposed on an open web server, with stolen admin sessions for 238 FortiGate devices and exported configurations from many of them. Over half of the exported configs had planted admin accounts such as forticloud-sync, and 18 carried automation stitches that recreated the rogue admin and its password every day. How the attackers first got in is still unknown, and the group used recovered VPN and directory passwords to move into corporate networks under a ransomware brand called Contracon.",
+      "take": "Review every FortiGate for admin accounts you did not create and for automation stitches, especially any named like Automatically Syncing or Forticloud-Sync, and check for unexpected config exports. If you find one, treat the device as compromised: rebuild it, rotate admin, VPN and LDAP credentials, reissue VPN certificates, and keep the management interface off the internet.",
+      "source_name": "BleepingComputer",
+      "source_url": "https://bleepingcomputer.com/news/security/exposed-ransomware-server-reveals-238-compromised-fortigate-firewalls"
+    },
+    {
+      "category": "Security advisory",
+      "headline": "NGINX 1.30.9 and 1.31.11 fix six memory-safety and disclosure bugs",
+      "summary": "The NGINX project lists six new advisories fixed in stable 1.30.9 and mainline 1.31.11. They cover a use-after-free when a request body is discarded (CVE-2026-137663), a crash on TLS 1.3 keepalive connections (CVE-2026-141128), a buffer overflow with underscores_in_headers (CVE-2026-141132), a use-after-free in HTTP/3 with OCSP (CVE-2026-141135), an overflow in the MP4 module (CVE-2026-141138) and a memory leak through the $document_root variable (CVE-2026-141133). Several of them reach back across many years of releases.",
+      "take": "Move reverse proxies, load balancers and ingress controllers built on open-source NGINX to 1.30.9 or 1.31.11 or later. While you schedule that, check which instances have underscores_in_headers on, HTTP/3 listeners with OCSP stapling, or the MP4 module serving untrusted files, since those settings decide exposure to three of the six bugs.",
+      "source_name": "nginx.org",
+      "source_url": "https://NGINX.org/en/security_advisories.html"
+    },
+    {
+      "category": "Data center",
+      "headline": "Intel's Etherscape research shows NIC drivers can let a guest VM take over the host",
+      "summary": "Intel's INT31 team describes Etherscape, an attack in which a guest VM abuses the SR-IOV control plane of a network card to escape and run code in the host kernel, regardless of which hypervisor is in use. Variant hunting turned up more than 25 high and critical severity bugs in affected Ethernet controller driver code, and Intel says fixes were coordinated before the December 10 Black Hat Europe talk. The team also plans to open-source a syzkaller-based fuzzer for these accelerator control planes.",
+      "take": "Inventory the hosts where SR-IOV virtual functions are passed through to tenant or less-trusted VMs, since that is the exposed path. Apply the NIC driver and firmware updates your server and hypervisor vendors publish for this round before treating those hosts as a hard isolation boundary.",
+      "source_name": "Intel Newsroom",
+      "source_url": "https://www.intel.com/content/www/us/en/newsroom/news/client-computing/etherscape-network-cards-cloud-isolation.html"
+    },
+    {
+      "category": "Security advisory",
+      "headline": "Dropbear SSH timing leak can expose ECDSA host and user keys over the network",
+      "summary": "CVE-2026-146431, rated CVSS 8.7, is a timing side channel in the libtomcrypt ECDSA signing used by Dropbear SSH before 2026.95. An attacker who opens many connections and measures response times can recover private host or user keys, with an estimated 1,500 connections needed on 32-bit systems and about 1.5 million on 64-bit systems for nistp256. Builds that link to an operating system copy of libtomcrypt also need that library patched.",
+      "take": "Dropbear is common in embedded and appliance firmware, so ask vendors of switches, access points, out-of-band gear and IoT devices whether their images include it and when a fix ships. In the meantime, keep SSH on those devices reachable only from the management network and use a non-ECDSA host key where the device allows it.",
+      "source_name": "The Hacker Wire",
+      "source_url": "https://www.thehackerwire.com/vulnerability/CVE-2026-146431/"
+    },
+    {
+      "category": "Cloud",
+      "headline": "Megaport says five Latitude.sh bare-metal servers were compromised",
+      "summary": "Megaport disclosed that its Latitude.sh cloud unit had five physical servers confirmed compromised, out of 20 found to have been accessed after reviewing logs for about 13,000 of more than 16,000 active customer servers. Latitude.sh took its API offline on December 7 and suspended VM access as a precaution, and by December 9 the portal and APIs were back with some limits. A back-office database with limited customer data appears to have been accessed, while Megaport says its separate core network was not affected.",
+      "take": "If you run workloads or interconnects on Latitude.sh, change root passwords, look for SSH keys you do not recognize, and rotate any secrets stored on those servers, including credentials reused elsewhere. Keep the logs from this period in case the provider's investigation later widens the scope.",
+      "source_name": "eSecurity Planet",
+      "source_url": "https://www.esecurityplanet.com/threats/news-megaport-latitude-sh-server-compromise-australia-apac/"
+    }
+  ]
+}
