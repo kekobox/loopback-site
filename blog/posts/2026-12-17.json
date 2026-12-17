@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-17",
+  "title": "Exploited CVSS 10 flaw in Cisco ASA and FTD VPNs, FortiWeb attacks, and four more Cisco SSL VPN fixes",
+  "summary": "Cisco confirms attacks on a maximum-severity ASA and FTD VPN flaw, attackers plant persistent admin accounts on unpatched FortiWeb appliances, and Cisco ships December builds for four SSL VPN login flaws that the earlier fixes do not cover.",
+  "items": [
+    {
+      "category": "Security advisory",
+      "headline": "Cisco confirms attacks on a CVSS 10 heap overflow in the ASA and FTD VPN web server",
+      "summary": "CVE-2026-131524 is a heap-based buffer overflow in the VPN web server of Cisco ASA and FTD that an unauthenticated attacker can trigger remotely, either to crash the firewall or to take root-level control. It affects devices with SSL VPN (webvpn) enabled or with IKEv2 remote-access VPN configured with client services. Cisco learned of exploitation in November, and CISA added the flaw to KEV on December 16. Field Effect notes that the September 16 hardening releases, such as ASA 9.22.3.26 and 9.24.1.26 or FTD 7.6.6 and 10.0.2, already contain the fix, and there is no workaround.",
+      "take": "Find every ASA and FTD unit with SSL VPN or IKEv2 client services on an internet-facing interface and confirm it runs at least the September build for its train; going straight to the December builds also covers the four SSL VPN login flaws below. For any device that was exposed while unpatched, review VPN logs, admin logins and config changes, and keep the evidence, since an upgrade does not undo an earlier compromise.",
+      "source_name": "Field Effect",
+      "source_url": "https://fieldeffect.com/blog/active-exploit-of-cisco-asa-and-ftd-vpn-vulnerability"
+    },
+    {
+      "category": "Security advisory",
+      "headline": "FortiWeb authentication bypass is now exploited, and the rogue admin accounts survive patching",
+      "summary": "Fortinet patched CVE-2026-142383 (CVSS 9.8), a path traversal in the FortiWeb management GUI that lets an unauthenticated attacker act as an administrator, on December 9. Lava Security saw attacks begin on December 15, a couple of days after a public proof of concept. In its honeypot, an attacker created admin accounts, logged in over SSH, pulled a config backup containing password hashes, service credentials and TLS private keys, then changed the WAF policy to expose internal apps. Fixed releases are 8.0.6, 7.6.10, 7.4.14 and 7.2.13 or later.",
+      "take": "Upgrade FortiWeb and keep the management GUI off the internet. Upgrading alone does not remove accounts an attacker already added, so audit the admin list, and if the GUI was reachable after December 13, rotate the credentials stored on the box and reissue the certificates whose private keys it held.",
+      "source_name": "BleepingComputer",
+      "source_url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/"
+    },
+    {
+      "category": "Security advisory",
+      "headline": "Cisco fixes four more ASA and FTD SSL VPN login flaws, none exploited so far",
+      "summary": "A separate Cisco advisory covers four SSL VPN bugs. The worst, CVE-2026-131525 (CVSS 7.4), lets an attacker reuse an authentication handle left behind by a failed password attempt to connect, and the others allow hijacking or cancelling another user's login or a pending VPN session. They affect SSL VPN with interactive authentication such as LDAP, RADIUS or LOCAL. Fixes are in ASA 9.20.4.54, 9.22.3.50 and 9.24.10.3 and in FTD hot fixes 7.4.12-HZ-3, 7.6.10-ES-1 and 10.1.1-E-1 (10.1.1-F-2 on the Secure Firewall 200 Series), and Cisco knows of no exploitation.",
+      "take": "ASA 9.18 and earlier and 9.23, and FTD 7.2 and earlier, 7.7 and 10.0, have no fix and need a migration to a fixed train, so put that on the plan now. Devices where every tunnel group, DefaultWEBVPNGroup included, uses certificate authentication with SCEP enrollment disabled are not affected.",
+      "source_name": "Cisco",
+      "source_url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-authbypass-h79qD82x"
+    },
+    {
+      "category": "Security advisory",
+      "headline": "CISA adds 22 exploited flaws to KEV, with Zyxel and F5 BIG-IP alongside Cisco and FortiWeb",
+      "summary": "On December 16 CISA added 22 actively exploited vulnerabilities to its KEV catalog. Besides the Cisco ASA and FTD and FortiWeb flaws above, the network items are an older Zyxel firewall bug, CVE-2022-0342, and CVE-2026-41225 in F5 BIG-IP. Thirteen of the entries are due for federal agencies on December 19 and four more on December 30.",
+      "take": "Check whether any Zyxel firewalls or BIG-IP systems in your estate are still on versions affected by these two CVEs, and bring them forward in the patch queue. The short federal deadlines are a good signal of how quickly CISA expects these to be fixed.",
+      "source_name": "SecurityOnline",
+      "source_url": "https://securityonline.info/cisa-kev-catalog-22-exploited-flaws-cisco-sap-fortiweb/"
+    },
+    {
+      "category": "Security advisory",
+      "headline": "Oracle's December patch update includes 110 fixes for Oracle Communications",
+      "summary": "Oracle released 305 new security patches on December 16, and SecurityWeek counted 797 unique CVEs in the advisory. Oracle Communications received the most fixes, 110, of which 90 address flaws that can be exploited remotely without authentication. The headline bug is CVE-2026-127507 (CVSS 9.8), nicknamed Oracle24Shell, an unauthenticated code execution flaw in the Oracle Database XML DB authorization header parser, and Tenable reports an unverified exploit appeared on GitHub after the patches shipped.",
+      "take": "If you operate Oracle Communications products, ask their owners for a patch date given how many of these fixes are pre-authentication. Until Oracle databases are patched, make sure firewall rules let only the application servers that need them reach database listeners and XML DB services.",
+      "source_name": "SecurityWeek",
+      "source_url": "https://www.securityweek.com/oracle-patches-797-vulnerabilities-with-december-2026-cspu/"
+    },
+    {
+      "category": "Cloud",
+      "headline": "Cloudflare Everywhere brings Workers into customer data centers for the first time",
+      "summary": "Cloudflare will let select enterprises and sovereign entities run Workers, Containers and Durable Objects on dedicated infrastructure in their own data centers or private clouds, the first time Workers has run outside Cloudflare's network. There is no pricing or general availability date yet. Cloudflare keeps the management layer that configures and updates these deployments, and the announcement does not say whether they can run disconnected.",
+      "take": "If this lands on your roadmap, treat the Cloudflare management and update channel as a dependency to design for: which outbound flows it needs, what happens when it is unreachable, and whether updates can be staged or held locally. Those answers decide the firewall rules and failure modes, so get them before the first rack goes in.",
+      "source_name": "Network World",
+      "source_url": "https://www.networkworld.com/article/4261250/cloudflare-lets-enterprises-run-workers-on-their-own-servers.html"
+    }
+  ]
+}
