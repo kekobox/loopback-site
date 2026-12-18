@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-18",
+  "title": "Exploited Barracuda ESG zero-day, IIS2Bleed attacks, and a breach of Redis release infrastructure",
+  "summary": "Barracuda patches an exploited pre-auth command injection in its Email Security Gateway, Microsoft confirms attacks on the HTTP.sys memory leak known as IIS2Bleed, and Redis rotates its package signing key after attackers reached its release systems.",
+  "items": [
+    {
+      "category": "Security advisory",
+      "headline": "Barracuda patches an exploited Email Security Gateway flaw that gives attackers root without a login",
+      "summary": "Barracuda disclosed CVE-2026-151754 (CVSS 9.2) on December 16, a missing-authentication and OS command injection flaw that anyone who can reach the ESG web interface can use. It has seen exploitation against a limited number of appliances, where attackers gained root, planted persistent files and deleted log entries. Patch BNSF-40690 fixes ESG 9.4.x, 9.3.x and 9.2.x, while 9.1.x and older get no patch and must move to firmware 9.4.0.033. The November ESG patches do not cover this bug.",
+      "take": "Confirm BNSF-40690 is actually installed rather than assuming auto-patching did it, and keep the ESG web interface reachable only from trusted management networks. The patch does not clean up an earlier compromise, so check exposed appliances for unexpected files, scheduled tasks and gaps in the logs.",
+      "source_name": "Barracuda Trust Center",
+      "source_url": "https://trust.barracuda.com/security/cve-2026-151754"
+    },
+    {
+      "category": "Security advisory",
+      "headline": "Microsoft confirms attacks on IIS2Bleed, an HTTP.sys bug that leaks server memory",
+      "summary": "CVE-2026-145705 (CVSS 7.5) is an out-of-bounds read in HTTP.sys, the Windows kernel driver under IIS, that can leak heap memory from a privileged process, including machineKeys and connection strings. A stolen machineKey can then be turned into code execution through ViewState deserialization. Researchers published details on December 8, probing started on December 11, and Microsoft updated its advisory on December 16 to say it has reliable evidence of exploitation. CISA has given federal agencies until December 19 to patch.",
+      "take": "Make sure every Windows server exposing HTTP.sys to the internet has the December updates, including boxes behind load balancers that only pass traffic through. If a server was exposed and unpatched after December 11, rotate its machineKeys and the credentials in its connection strings, because patching does not invalidate anything already leaked.",
+      "source_name": "SecurityWeek",
+      "source_url": "https://www.securityweek.com/microsoft-flags-in-the-wild-exploitation-of-iis2bleed-vulnerability/"
+    },
+    {
+      "category": "Threat activity",
+      "headline": "Attackers reach Redis release infrastructure and its APT signing key",
+      "summary": "Redis says attackers got into its development and release infrastructure on December 13 and, a day later, used stolen GitHub tokens to add malicious workflows to public and internal repositories. They took about 8.4 MB of backups from 26 entry-level databases, exposed a limited number of credentials, and obtained the private key that signs Redis APT packages. Redis has found no tampering with distributed packages or container images so far.",
+      "take": "On any host that installs Redis from the official APT or RPM repositories, remove the old trusted key and add the replacement Redis has published, so a package signed with the stolen key will no longer be accepted. Hosts that installed or updated Redis on or after December 14 should be checked against Redis's incident guidance.",
+      "source_name": "BleepingComputer",
+      "source_url": "https://www.bleepingcomputer.com/news/security/redis-suffers-security-breach-exposing-customer-database-backups/"
+    },
+    {
+      "category": "Threat activity",
+      "headline": "US Justice Department emergency alert system breached, reportedly through the NemesIIS flaw",
+      "summary": "The Justice Department confirmed an attack on a legacy system that was being decommissioned and has taken it offline. Gambit Security describes it as a crisis communications platform hosted in AWS GovCloud and found it by probing more than 3,200 endpoints tied to the department, and reports say backups of eight databases were stolen. The link to CVE-2026-142748, the ASP.NET on IIS code execution bug patched on December 8, comes from reporting and has not been confirmed by the department.",
+      "take": "Systems that are about to be retired tend to miss patch cycles while staying reachable, so include them when you inventory internet-facing IIS and ASP.NET servers. If something is being decommissioned, remove its public exposure first rather than waiting for the shutdown date.",
+      "source_name": "SecurityWeek",
+      "source_url": "https://www.securityweek.com/us-justice-department-reportedly-hacked-via-nemesiis-vulnerability/"
+    },
+    {
+      "category": "Security advisory",
+      "headline": "PHP fixes five critical bugs, including two in mod_php with demonstrated command execution",
+      "summary": "PHP 8.2.37, 8.3.38, 8.4.29, 8.5.14 and 8.6.1 were released on December 17. The critical fixes include two memory bugs in the Apache module, CVE-2026-151113 and CVE-2026-150630, for which PHP says command execution has been demonstrated, plus an SQL injection in mysqlnd when the gb18030 charset is used and a shell-escaping bypass with legacy charsets. No in-the-wild exploitation has been reported, and PHP 8.2 loses security support on December 31.",
+      "take": "Patch PHP on web servers you run, starting with anything using mod_php, and plan the move off 8.2 now. Many appliance management interfaces and internal network tools are PHP applications, so ask those vendors and owners when fixed builds are coming.",
+      "source_name": "SecurityWeek",
+      "source_url": "https://www.securityweek.com/php-security-updates-resolve-critical-code-execution-vulnerabilities/"
+    },
+    {
+      "category": "Data center",
+      "headline": "GeNopsys ships an 800G dynamic optical circuit switch for AI clusters",
+      "summary": "GeNopsys announced the first commercial delivery of its 800G Optical Virtual Circuit Switching system on December 16. The approach keeps traffic in the optical domain across the fabric to cut optical-electrical-optical conversions, positioned as an alternative to electrical leaf-spine Ethernet for AI training. The company previously sold several 400G systems after three field trials in Japan, and its latency and energy claims have not been independently benchmarked.",
+      "take": "Optical circuit switching is moving from hyperscaler labs toward products, but it changes how you handle failover, telemetry and troubleshooting compared with a packet fabric. If it comes up in an AI cluster design, ask how path changes are scheduled and what visibility you keep without per-packet counters.",
+      "source_name": "PR Newswire",
+      "source_url": "https://prnewswire.com/news-releases/genopsys-technologies-announces-commercial-delivery-of-the-worlds-first-800g-dynamic-optical-switching-system-for-ai-networking-302969131.html"
+    }
+  ]
+}
