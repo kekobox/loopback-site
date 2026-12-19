@@ -6,7 +6,14 @@
   <atom:link href="https://loopbackengineering.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Daily notes from Loopback on network, firewall, security and cloud news, with what each item means for the networks we run.</description>
   <language>en-us</language>
-  <lastBuildDate>Wed, 16 Dec 2026 07:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Sat, 19 Dec 2026 07:00:00 +0000</lastBuildDate>
+  <item>
+    <title>SonicWall SMA 1000 flaw draws attack attempts, VMware fixes an ESX guest escape, and a Kubernetes SSRF hits vSphere Supervisor</title>
+    <link>https://loopbackengineering.com/blog/2026-12-19</link>
+    <guid isPermaLink="true">https://loopbackengineering.com/blog/2026-12-19</guid>
+    <pubDate>Sat, 19 Dec 2026 07:00:00 +0000</pubDate>
+    <description>SonicWall patches a critical SMA 1000 management API bypass after suspected exploitation attempts, Broadcom fixes 13 VMware flaws including a CVSS 9.3 ESX escape, and a Kubernetes SSRF in vSphere Supervisor and Telco Cloud Platform still has no patch.</description>
+  </item>
   <item>
     <title>AI agent exploits NetScaler SVM, vCenter auth bypass joins KEV, and police disrupt Akira</title>
     <link>https://loopbackengineering.com/blog/2026-12-16</link>
