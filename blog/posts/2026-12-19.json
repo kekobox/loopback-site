@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-19",
+  "title": "SonicWall SMA 1000 flaw draws attack attempts, VMware fixes an ESX guest escape, and a Kubernetes SSRF hits vSphere Supervisor",
+  "summary": "SonicWall patches a critical SMA 1000 management API bypass after suspected exploitation attempts, Broadcom fixes 13 VMware flaws including a CVSS 9.3 ESX escape, and a Kubernetes SSRF in vSphere Supervisor and Telco Cloud Platform still has no patch.",
+  "items": [
+    {
+      "category": "Security advisory",
+      "headline": "SonicWall fixes an SMA 1000 management API bypass after suspected exploitation attempts",
+      "summary": "SonicWall released firmware 12.4.3-04052 for CVE-2026-152654, a CVSS 9.8 authentication bypass in the SMA 1000 management console REST API that can expose the device configuration and, under some conditions, lead to a full takeover of the operating system. Models 6210, 7210 and 8200v on 12.4.3-03670 and earlier 12.4.x builds are affected, while the 12.5.x branch, SMA 100 and SSL VPN on SonicWall firewalls are not. SonicWall says it knows of suspected exploitation attempts but has not confirmed any compromised customer systems.",
+      "take": "Upgrade SMA 1000 appliances on 12.4.x to 12.4.3-04052 and make sure the management port (TCP 8443) and SSH (TCP 22) are reachable only from admin networks, enforced on the upstream firewall. Then look for management API calls from unknown addresses, unexpected config exports, new accounts or changed SSH keys.",
+      "source_name": "SecurityWeek",
+      "source_url": "https://www.securityweek.com/sonicwall-fixes-sma-1000-flaw-after-suspected-attacks/"
+    },
+    {
+      "category": "Data center",
+      "headline": "Broadcom fixes 13 VMware flaws, including a CVSS 9.3 guest-to-host escape in ESX",
+      "summary": "VMSA-2026-0012, released December 17, covers 13 issues across ESX, vCenter, Workstation and Fusion. The most serious for data centers is CVE-2026-149556, a 9.3-rated memory flaw in the SVGA 3D graphics path that lets a guest run code on the host, fixed in ESXi-9.1.2.0-25946735, ESXi-9.0.2.0200-25953133 and ESXi80U3m-25926933. vCenter gets fixes for a command injection through SMB backup repositories in 9.1.2.0100 and 8.0 U3n, but the 9.0.x fix is still pending. None of the flaws is reported as exploited.",
+      "take": "Schedule the ESX builds above for hosts that run untrusted or multi-tenant guests first, and plan the vCenter update alongside them. If you are on vCenter 9.0.x, keep its management interfaces limited to a dedicated management network until Broadcom ships the fix.",
+      "source_name": "SecurityOnline",
+      "source_url": "https://securityonline.info/vmware-vmsa-2026-0012-cve-2026-149556-rce/"
+    },
+    {
+      "category": "Security advisory",
+      "headline": "Kubernetes SSRF rated 9.9 in vSphere Supervisor also reaches Telco Cloud Platform, with no patch yet",
+      "summary": "Broadcom's VMSA-2026-0013 covers CVE-2026-126533, a server-side request forgery in kube-controller-manager and client-go that exposes the garbage collector's privileged service account, which has cluster-wide access across namespaces. Anyone who can create or modify objects on an affected cluster may be able to abuse it. Broadcom rates it 9.9 for vSphere Supervisor and Data Services Manager and lists VMware Cloud Foundation, vSphere Foundation and Telco Cloud Platform as affected, with patches pending and workarounds published as KB articles.",
+      "take": "Apply the KB workaround for your product now (KB467719 for Supervisor, KB467929 for Telco Cloud Platform TKGm) and review who can create objects on those clusters. Broadcom also advises Supervisor users on Kubernetes 1.32 or 1.33 to move to at least 1.34.",
+      "source_name": "Broadcom",
+      "source_url": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/40167"
+    },
+    {
+      "category": "Security advisory",
+      "headline": "Exploited PingAM flaw lets attackers register a reserved identity, and CISA wants it fixed by December 20",
+      "summary": "CVE-2026-133146, rated CVSS 9.5, affects Ping Identity's PingAM (formerly ForgeRock Access Management) from 7.0.0 through 8.1.1 when a default, unhardened self-hosted install exposes self-service registration in the top-level realm. An attacker can register a username that matches a reserved identity and gain temporary elevated access. CISA added it to KEV and set a December 20 deadline for federal agencies, but fixed versions sit behind Ping's support login.",
+      "take": "If you run PingAM in front of VPN, firewall management or other admin portals, check whether self-service registration is enabled in the top-level realm and turn it off if you do not need it. Get the fixed build from Ping support and review recently created accounts.",
+      "source_name": "SecurityWeek",
+      "source_url": "https://www.securityweek.com/critical-ping-identity-vulnerability-exploited-in-attacks/"
+    },
+    {
+      "category": "Outage",
+      "headline": "Microsoft says an internal security scan triggered the December 13-14 Azure Storage outage",
+      "summary": "Microsoft's review of the December 13 and 14 outage says an internal security scan exposed a dormant bug in the Host Agent that manages server health, and Azure then automatically took affected storage servers offline to protect data. The scan ended about an hour in, but bringing servers back took far longer: more than 99.9% of affected data was reachable within about 11 hours and all customer impact ended after roughly 18.5 hours. Microsoft found no malicious activity and plans staged rollouts for security scans and a permanent fix by April 2027.",
+      "take": "The failure sat below the region-level redundancy many designs rely on. Check which of your workloads, including Key Vault and Kubernetes dependencies, would stall if storage in one region went away for half a day, and whether failover to another region is tested or only planned.",
+      "source_name": "SecurityWeek",
+      "source_url": "https://www.securityweek.com/microsoft-security-scan-triggered-major-azure-outage/"
+    },
+    {
+      "category": "Networking",
+      "headline": "AT&T reaches its target of 70% of wireless traffic on open-capable RAN platforms",
+      "summary": "AT&T says it now carries 70% of its wireless traffic over open-capable platforms, the goal it set in December 2023. Radios from 1Finity have moved into commercial service on the Ericsson Intelligent Automation Platform, and a 1Finity rApp called EdgeIQ gives central visibility into fronthaul performance. Nokia is next in line, supplying new 600 MHz radios through the same integration process.",
+      "take": "For enterprise teams this mainly changes the carrier side, but multivendor radio access with centralized automation is where large mobile networks are heading. If you depend on AT&T for private wireless or fixed wireless backup, ask your account team how open RAN changes their fault isolation and support paths.",
+      "source_name": "AT&T",
+      "source_url": "https://about.att.com/story/2026/att-achieves-open-ran-goal.html"
+    },
+    {
+      "category": "Cloud",
+      "headline": "ZeroDay.Cloud contest turns up 12 zero-days in Envoy, gVisor, containerd and other cloud building blocks",
+      "summary": "Wiz's ZeroDay.Cloud competition paid out $810,000 for 12 confirmed zero-days. Successful targets included the Envoy proxy, gVisor (a container escape), containerd, Docker, the NVIDIA Container Toolkit, the Linux kernel and a pre-authentication remote code execution in PostgreSQL. The bugs were disclosed to maintainers, and Wiz says technical writeups will follow once the disclosure process is complete.",
+      "take": "Envoy sits in many service meshes, ingress controllers and API gateways, so watch the Envoy and container runtime security announcements over the coming weeks and be ready to roll new builds. There are no CVEs yet, so there is nothing to patch today.",
+      "source_name": "Wiz",
+      "source_url": "https://wiz.io/blog/zeroday-cloud-2026-hacking-competition-results"
+    }
+  ]
+}
