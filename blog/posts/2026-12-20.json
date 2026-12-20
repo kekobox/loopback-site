@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-20",
+  "title": "Exploited Mitel MiCollab flaws hit KEV, a Linux TCP bug reached without MPTCP, and Apache Traffic Server fixes 39 flaws",
+  "summary": "CISA gives agencies until December 21 to patch eight exploited Mitel MiCollab and MiVoice flaws, Project Zero shows a critical Linux kernel TCP bug can be triggered over an ordinary connection, and Apache Traffic Server patches request smuggling bugs rated up to 10.0.",
+  "items": [
+    {
+      "category": "Security advisory",
+      "headline": "Eight exploited Mitel MiCollab and MiVoice flaws land in CISA KEV with a December 21 deadline",
+      "summary": "Mitel confirmed on December 18 that attackers are exploiting eight MiCollab and MiVB SVI vulnerabilities, most of them command injection bugs in the AWV component, including CVE-2026-146888 (CVSS 9.0), which needs no login. Lupovis says one actor used the flaws to collect domain credentials and data. CISA added all eight to KEV the same day, and the fixes are MiCollab 10.3 HF1 (10.3.0.105) and MiVB SVI R2.1.0.9-6, which also close seven unexploited bugs, two of them rated 10.0.",
+      "take": "Upgrade MiCollab and MiVB SVI to the fixed builds now, and do not leave AWV reachable from the internet on ports 80 and 443 while you wait. On each server, look in /home/e-smith/awc/slides/ for unexpected .php, .sh, .log or .out files, and if you find any, treat the domain accounts the system uses as exposed and reset them.",
+      "source_name": "The Hacker News",
+      "source_url": "https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html"
+    },
+    {
+      "category": "Security advisory",
+      "headline": "Project Zero triggers a critical Linux TCP use-after-free over a plain connection, no MPTCP needed",
+      "summary": "CVE-2026-98432 (rated 9.8 by the kernel team) is a race in IPv4 TCP connection setup, where a request's IP options can be freed on one core while another still reads them; the bug goes back to kernel 4.4. Multipath TCP was thought to be the main path in, but Jann Horn showed that a duplicate connection request split into IP fragments can land on two receive queues of a Broadcom NIC and hit the bug over one normal TCP connection. No attacks have been reported, and fixes are in stable kernels 5.10.272, 5.15.223, 6.1.190, 6.6.159, 6.12.113, 6.18.56 and 7.2.10.",
+      "take": "Any Linux host that accepts inbound IPv4 TCP is in scope, including proxies, jump hosts and Linux-based virtual appliances, so patch and reboot into the fixed kernel, and ask appliance vendors for their fixed builds. Turning off MPTCP is not enough on its own. Red Hat documents an nftables rule that drops inbound IPv4 TCP packets carrying IP options as a stopgap, but test it first because it can break legitimate traffic.",
+      "source_name": "The Hacker News",
+      "source_url": "https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html"
+    },
+    {
+      "category": "Security advisory",
+      "headline": "Apache Traffic Server 9.2.17 and 10.2.2 fix 39 bugs, including request smuggling rated 10.0",
+      "summary": "The worst of the batch, CVE-2026-150577 (CVSS 3.1 score 10.0), makes the proxy treat a request with two chunked Transfer-Encoding headers as bodiless, so the body is passed to backends as extra hidden requests; it is a regression from an April hardening change. CVE-2026-150536 (9.3) allows smuggling through header-name hash collisions, and CVE-2026-150543 (10.0) skips IP-based remap ACL rules on 10.2.0 and 10.2.1 in some plugin setups. No exploitation or public exploit code has been reported.",
+      "take": "Move 9.x to 9.2.17, and move 10.1.x and 10.2.x to 10.2.2, since there is no new 10.1 build. Until then, have a front-end proxy or WAF reject requests with more than one Transfer-Encoding header or a repeated chunked value, and know that no edge rule reliably blocks the hash collision bug, so patching is the real fix there.",
+      "source_name": "The Hacker News",
+      "source_url": "https://thehackernews.com/2026/12/apache-traffic-server-patches-39.html"
+    },
+    {
+      "category": "AI & infrastructure",
+      "headline": "LiteLLM proxy flaws let any virtual key holder pull provider API keys and the master key",
+      "summary": "Five LiteLLM advisories, none with a CVE, include a 9.9 credential exposure that lets anyone with a valid key, even one limited to a single model, read provider API keys and proxy secrets. Other bugs allow escalation to proxy admin and command execution through the custom_code guardrail, and OAuth MCP discovery can make the proxy send requests to internal services and cloud metadata endpoints. Fixes are in 1.108.33, 1.112.9, 1.113.7 and 1.114.1; a proof of concept exists for the 9.9 flaw, but no attacks have been reported.",
+      "take": "If your teams run a LiteLLM gateway, treat it like any other credential vault: upgrade to a fixed release, and if you can't yet, have the load balancer in front of it reject Content-Type headers whose media type is not lowercase. Limit the gateway's outbound access to the AI providers it actually needs, and if you suspect misuse, rotate the master key and every provider key it holds.",
+      "source_name": "The Hacker News",
+      "source_url": "https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html"
+    },
+    {
+      "category": "Networking",
+      "headline": "Cloudflare's 2026 Radar review: post-quantum TLS near three quarters of human traffic, ROA coverage near 70%",
+      "summary": "Cloudflare says about 73% of human HTTPS connections to its network now use the hybrid X25519MLKEM768 key agreement, up from about 60% at the start of the year. Roughly 7 in 10 IPv4 routes are now covered by a Route Origin Authorization, and ASPA deployments grew from under 100 to about 4,500 between October 2025 and October 2026. It counted 137 internet outages this year, 102 of them caused by power failures, conflict or government-ordered shutdowns.",
+      "take": "Check that TLS inspection on your firewalls and proxies handles hybrid ML-KEM key shares, since most browser traffic now uses them. If your public prefixes still have no ROAs, publishing them and enabling route origin validation on your edge routers is a sensible 2027 task, with ASPA as the next step where your RIR and router software support it.",
+      "source_name": "Cloudflare",
+      "source_url": "https://blog.cloudflare.com/radar-2026-year-in-review/"
+    },
+    {
+      "category": "Cloud",
+      "headline": "Kubernetes 1.38 keeps moving kube-proxy toward nftables and adds network-isolated pods",
+      "summary": "Kubernetes 1.38, released December 16, continues the shift to nftables as the default kube-proxy backend, after the project announced in November that it plans to retire IPVS. An opt-in userspace TCP proxy (KEP-6032) covers apps that reach NodePort services via localhost under nftables, for IPv4 and IPv6 but not UDP or SCTP. The move from SPDY to WebSockets for kubectl port forwarding and exec is now stable, and an alpha feature lets pods opt out of the cluster network and keep only loopback.",
+      "take": "If any clusters still run kube-proxy in IPVS mode, start planning the move to nftables and test services that depend on localhost NodePort access, such as registries in air-gapped sites. Also check that proxies and load balancers between admins and the API server pass WebSocket upgrades, or kubectl exec and port-forward will fail.",
+      "source_name": "Network World",
+      "source_url": "https://www.networkworld.com/article/4262598/kubernetes-1-38-advances-resource-optimization-and-cluster-networking.html"
+    }
+  ]
+}

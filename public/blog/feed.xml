@@ -6,7 +6,14 @@
   <atom:link href="https://loopbackengineering.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Daily notes from Loopback on network, firewall, security and cloud news, with what each item means for the networks we run.</description>
   <language>en-us</language>
-  <lastBuildDate>Wed, 16 Dec 2026 07:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Sun, 20 Dec 2026 07:00:00 +0000</lastBuildDate>
+  <item>
+    <title>Exploited Mitel MiCollab flaws hit KEV, a Linux TCP bug reached without MPTCP, and Apache Traffic Server fixes 39 flaws</title>
+    <link>https://loopbackengineering.com/blog/2026-12-20</link>
+    <guid isPermaLink="true">https://loopbackengineering.com/blog/2026-12-20</guid>
+    <pubDate>Sun, 20 Dec 2026 07:00:00 +0000</pubDate>
+    <description>CISA gives agencies until December 21 to patch eight exploited Mitel MiCollab and MiVoice flaws, Project Zero shows a critical Linux kernel TCP bug can be triggered over an ordinary connection, and Apache Traffic Server patches request smuggling bugs rated up to 10.0.</description>
+  </item>
   <item>
     <title>AI agent exploits NetScaler SVM, vCenter auth bypass joins KEV, and police disrupt Akira</title>
     <link>https://loopbackengineering.com/blog/2026-12-16</link>
