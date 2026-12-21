@@ -6,7 +6,14 @@
   <atom:link href="https://loopbackengineering.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Daily notes from Loopback on network, firewall, security and cloud news, with what each item means for the networks we run.</description>
   <language>en-us</language>
-  <lastBuildDate>Wed, 16 Dec 2026 07:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Mon, 21 Dec 2026 07:00:00 +0000</lastBuildDate>
+  <item>
+    <title>HPE iLO authentication bypass, a DrayTek Vigor2960 flaw with public exploit code, and what the RIPE RPKI outage did to BGP</title>
+    <link>https://loopbackengineering.com/blog/2026-12-21</link>
+    <guid isPermaLink="true">https://loopbackengineering.com/blog/2026-12-21</guid>
+    <pubDate>Mon, 21 Dec 2026 07:00:00 +0000</pubDate>
+    <description>HPE patches a critical iLO bug that opens server management when IPMI over LAN is on, DrayTek Vigor2960 owners should move off firmware 1.5.1.6, and new analysis shows how a mistimed RIPE NCC certificate let RPKI-invalid routes through.</description>
+  </item>
   <item>
     <title>AI agent exploits NetScaler SVM, vCenter auth bypass joins KEV, and police disrupt Akira</title>
     <link>https://loopbackengineering.com/blog/2026-12-16</link>
