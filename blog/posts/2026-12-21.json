@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-21",
+  "title": "HPE iLO authentication bypass, a DrayTek Vigor2960 flaw with public exploit code, and what the RIPE RPKI outage did to BGP",
+  "summary": "HPE patches a critical iLO bug that opens server management when IPMI over LAN is on, DrayTek Vigor2960 owners should move off firmware 1.5.1.6, and new analysis shows how a mistimed RIPE NCC certificate let RPKI-invalid routes through.",
+  "items": [
+    {
+      "category": "Security advisory",
+      "headline": "HPE fixes a critical iLO 5, 6 and 7 flaw that bypasses authentication through IPMI over LAN",
+      "summary": "HPE disclosed 13 iLO vulnerabilities on December 18. The worst for network teams is CVE-2026-155706 (CVSS 3.1 score 9.0), an authentication bypass that applies only when IPMI over LAN is enabled, which is not the default. Fixes are in iLO 5 v3.23, iLO 6 v1.80 and iLO 7 v1.27. HPE says some of the iLO 7 bugs may be chained to run code, and it knows of no exploitation so far.",
+      "take": "Check which servers have IPMI over LAN turned on, disable it where nothing depends on it, and keep iLO ports on a dedicated management VLAN that only admin hosts can reach. Then schedule the firmware updates, starting with servers that need IPMI. Test iLO 7 first, because HPE does not support rolling back to earlier firmware there.",
+      "source_name": "SecurityOnline",
+      "source_url": "https://securityonline.info/hpe-ilo-vulnerabilities-cve-2026-155706-cve-2026-155716/"
+    },
+    {
+      "category": "Security advisory",
+      "headline": "Exploit code is public for a command injection flaw in DrayTek Vigor2960 firmware 1.5.1.6",
+      "summary": "CVE-2026-155969, published on December 20, is a command injection flaw in the Vigor2960 router running firmware 1.5.1.6. It needs a login: the researcher's analysis says an administrator session with Switch Management permission is required. The CVE record links to exploit code and marks 1.5.1.7 as unaffected, although DrayTek's release note for that version does not mention the CVE. There is no confirmed exploitation.",
+      "take": "Move any Vigor2960 to 1.5.1.7 and make sure its web management is not reachable from the internet. Because the attack needs admin rights, also remove unused admin accounts and change any shared or reused passwords on these routers.",
+      "source_name": "Brandefense",
+      "source_url": "https://brandefense.io/knowledge-hub/vulnerabilities/cve-2026-155969/"
+    },
+    {
+      "category": "Outage",
+      "headline": "How a RIPE NCC certificate published 15 minutes early exposed thousands of RPKI-invalid routes",
+      "summary": "A new analysis looks at BGP during the RPKI incident of November 18, when RIPE NCC's renewed trust anchor certificate went out at 14:10 UTC but only became valid at 14:25 UTC. Validators without RFC 10097 support, Routinator among them at the time, dropped everything under that trust anchor, while rpki-client had handled the case since version 9.1. Thousands of RPKI-invalid prefix and origin pairs became visible, and up to 85 valid prefixes disappeared because some upstreams reject routes with no RPKI data.",
+      "take": "If you validate routes, run two different validator implementations and check whether each one supports RFC 10097. Confirm that your policy drops only Invalid routes and still accepts NotFound, so a validation outage does not cut reachability. Avoid tagging routes with their RPKI state in communities you send to eBGP neighbors.",
+      "source_name": "RIPE Labs",
+      "source_url": "https://labs.ripe.net/author/next-hopself/observing-bgp-during-the-november-rpki-incident/"
+    },
+    {
+      "category": "Security advisory",
+      "headline": "rConfig password reset flaw can hand over admin accounts on the config management server",
+      "summary": "CVE-2026-156018, published on December 19, affects rConfig Core 8.0.0 through 8.3.5 and Pro 8.0.0 through 8.5.0. The tool builds password reset links from the Host header of the request, so an attacker with no account can trigger a reset email that points to their own server and capture the token if the user clicks. Exposure requires outbound email to be configured and no front end that restricts the Host header. Core 8.3.6 and Pro 8.5.1 fix it.",
+      "take": "A network configuration tool usually holds device credentials and full configs, so treat this as more than a web app bug. Upgrade, keep rConfig reachable only from the management network, and until then have the reverse proxy accept only the real hostname. Tell admins to ignore reset emails they did not request.",
+      "source_name": "cve.now",
+      "source_url": "https://cve.now/CVE-2026-156018"
+    },
+    {
+      "category": "Security advisory",
+      "headline": "Canonical fixes 31 LXD flaws, but several release tracks were still waiting for packages",
+      "summary": "Canonical's December 18 advisory covers 31 LXD vulnerabilities, nine of them rated 9.9. The critical ones let users get around project restrictions, reach host files or run commands as root on the host, and they include gaps in NIC validation and in OVN address, route and NAT checks. Most need an authenticated LXD user. As of December 20, version 6.10.4 was available only in the 6/candidate channel, with dates for 6/stable and the 5.21, 5.0 and 4.0 tracks not announced.",
+      "take": "If different teams or tenants share an LXD host, do not rely on project restrictions to separate them until the fix is installed. Limit instance creation, backup imports and incoming migrations to trusted users, revoke unused certificates and tokens, and keep the LXD API off the internet.",
+      "source_name": "Cloud News",
+      "source_url": "https://cloudnews.tech/lxd-31-vulnerabilities-tenant-isolation-multi-tenant-hosts/"
+    },
+    {
+      "category": "Policy",
+      "headline": "ENISA asks for comments on draft guidance for NIS2 entities facing AI-powered attacks",
+      "summary": "ENISA has opened a consultation on a draft technical advisory about defending against AI-powered threats, aimed at essential and important entities under NIS2. It sets out risks and prioritized controls, including same-day decisions on emergency exposures with mitigation within 24 to 48 hours where that is safe. The draft does not create a regulatory obligation, and comments close on January 21, 2027.",
+      "take": "Use the 24 to 48 hour target as a test of your own process: could you get an emergency firewall or VPN fix approved, tested and installed in that time? If not, agree on a fast-track change procedure and an up-to-date list of internet-facing devices now, and send comments if the target does not suit your environment.",
+      "source_name": "Cloud Security Alliance",
+      "source_url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-enisa-ai-powered-threats-advisory-consulta/"
+    },
+    {
+      "category": "Data center",
+      "headline": "US grid operator PJM warns of controlled outages from summer 2027 and wants data centers curtailed first",
+      "summary": "PJM, which runs the grid for 67 million people, said on December 16 that parts of Maryland, Washington, D.C. and Northern Virginia could face temporary, controlled outages as early as summer 2027. It wants a dependable way to curtail large new users such as data centers, or move them to backup power, before households are cut. It describes controlled outages as a last resort, and says critical transmission projects are running three or more years late.",
+      "take": "If you have equipment or cloud regions in Northern Virginia, ask your colocation provider how a curtailment request would work and how long its backup power can carry the load. Then check that failover to a site outside the area works, including DNS, VPN and routing.",
+      "source_name": "PJM Inside Lines",
+      "source_url": "https://insidelines.pjm.com/we-are-at-a-reliability-crossroads/"
+    }
+  ]
+}
